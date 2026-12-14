@@ -293,6 +293,25 @@ h1 {
   background: #ffd66b;
 }
 
+/* Carte « La musique » : un disque et une note */
+.music {
+  margin-top: 32px;
+}
+
+.art-music {
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle, #5b1a22 0 18%, #1c1718 19% 60%, #2a2224 61% 64%, #1c1718 65%);
+}
+
+.art-music i {
+  font-style: normal;
+  font-size: 44px;
+  line-height: 1;
+  color: #f3d59a;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
 .ticket-body {
   flex: 1;
   padding: 16px 16px 16px 18px;
@@ -408,6 +427,12 @@ h1 {
   .tickets {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 24px;
+  }
+
+  /* Une seule carte : centrée, de la largeur d'une carte de jeu */
+  .music .tickets {
+    grid-template-columns: minmax(0, calc((100% - 24px) / 2));
+    justify-content: center;
   }
 
   .ticket {
