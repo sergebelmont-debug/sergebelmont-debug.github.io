@@ -69,7 +69,7 @@ textarea{resize:vertical;line-height:1.45}
 .note{font-size:15px;margin:-10px 0 0;color:#6d3a48}
 .pied{font-size:15px;color:var(--rose)}
 .pied a{color:#fff;display:inline-block;padding:8px 0}
-.pied p{margin:0;max-width:62ch}
+
 @media(min-width:860px){
 #creer{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);column-gap:56px;grid-template-areas:"t f" "a f" "p f";grid-template-rows:auto auto 1fr;padding-top:44px}
 .tete{grid-area:t}.apercu{grid-area:a}.form{grid-area:f;padding:32px;align-self:start}.pied{grid-area:p;align-self:end}
@@ -104,7 +104,7 @@ textarea{resize:vertical;line-height:1.45}
 .lecteur a{display:block;color:#fff;padding:12px 16px;font-size:16px}
 .suite{display:grid;gap:12px;text-align:center}
 .second{color:#fff;background:#12050999;border-radius:12px;padding:15px;font-weight:600}
-.suite p{font-size:15px;margin:0;background:#12050999;border-radius:12px;padding:10px 14px}
+
 #casse{max-width:520px;margin:12vh auto;padding:0 20px}
 #casse h1{font-size:42px}
 
