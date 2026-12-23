@@ -298,6 +298,18 @@ h1 {
   margin-top: 32px;
 }
 
+.art-card {
+  display: grid;
+  place-items: center;
+  background: #8f1238;
+}
+.art-card img {
+  width: 58px;
+  height: auto;
+  border: 5px solid #fffaf0;
+  transform: rotate(4deg);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+}
 .art-music {
   display: grid;
   place-items: center;

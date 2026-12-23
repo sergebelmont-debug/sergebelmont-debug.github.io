@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Les cartes de Serge Belmont</title>
+<meta name="description" content="Écrivez quelques mots, choisissez une chanson de Serge Belmont et envoyez une carte en musique à quelqu'un que vous aimez.">
+<meta property="og:title" content="Une carte en musique vous attend">
+<meta property="og:description" content="Quelques mots et une chanson de Serge Belmont, rien que pour vous.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Serge Belmont">
+<meta property="og:url" content="https://sergebelmont.com/cartes/">
+<meta property="og:image" content="https://sergebelmont.com/cartes/images/apercu.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#6b0f2a">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="preload" href="/fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main id="creer" hidden>
+  <header class="tete">
+    <a class="marque" href="/">Serge Belmont</a>
+    <h1>Offrez une chanson à quelqu'un que vous aimez</h1>
+    <p>Une carte animée, vos mots, une chanson. C'est gratuit et sans inscription.</p>
+  </header>
+
+  <section class="apercu" aria-label="Aperçu de votre carte">
+    <div class="carte" id="apercu"></div>
+  </section>
+
+  <form class="form" id="form" novalidate>
+    <fieldset>
+      <legend>La chanson</legend>
+      <div class="chansons" id="chansons"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Le décor</legend>
+      <div class="decors" id="decors"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Vos mots</legend>
+      <div class="duo">
+        <label for="pour">Pour<input id="pour" maxlength="40" autocomplete="off" placeholder="Son prénom"></label>
+        <label for="de">De la part de<input id="de" maxlength="40" autocomplete="off" placeholder="Votre prénom"></label>
+      </div>
+      <p class="aide" id="aide-idees">Besoin d'une idée ? Touchez un thème, puis modifiez le texte.</p>
+      <div class="idees" id="idees" role="group" aria-labelledby="aide-idees"></div>
+      <label for="mot">Votre message<textarea id="mot" rows="5" maxlength="400" aria-describedby="compte erreur"></textarea></label>
+      <div class="sous"><button type="button" class="lien" id="remettre" hidden>Remettre mon texte</button><span id="compte"></span></div>
+      <p class="erreur" id="erreur" role="alert"></p>
+    </fieldset>
+    <button class="gros" type="submit">Préparer ma carte</button>
+    <p class="note">Votre message est écrit dans le lien lui-même : nous ne l'enregistrons pas. Toute personne qui a le lien peut le lire.</p>
+  </form>
+
+  <footer class="pied">
+    <p>Serge Belmont est un artiste virtuel. Sa voix et ses images sont créées avec l'aide de l'intelligence artificielle.</p>
+    <a href="https://www.youtube.com/@SergeBelmont" target="_blank" rel="noopener">Écouter Serge sur YouTube</a> · <a href="/">Le site</a> · <a href="/confidentialite/">Confidentialité</a> · <a href="/mentions-legales/">Mentions légales</a>
+  </footer>
+</main>
+
+<main id="recevoir" hidden>
+  <div class="fond" id="fond"></div>
+  <button class="enveloppe" id="enveloppe">
+    <span class="env-corps">
+      <span class="env-rabat"></span>
+      <span class="timbre"><img src="images/timbre.jpg" alt=""></span>
+      <span class="env-nom" id="env-nom"></span>
+    </span>
+    <span class="env-aide">Touchez l'enveloppe pour l'ouvrir</span>
+    <span class="env-yt">La chanson sera lue par YouTube.</span>
+  </button>
+  <article class="ouverte" id="ouverte" hidden tabindex="-1" aria-label="Votre carte">
+    <div class="papier" id="papier"></div>
+    <div class="lecteur"><div id="video"></div><a id="surYT" target="_blank" rel="noopener"></a></div>
+    <div class="suite">
+      <button class="gros" id="repondre">Envoyer une carte à mon tour</button>
+      <a class="second" href="https://www.youtube.com/@SergeBelmont?sub_confirmation=1" target="_blank" rel="noopener">S'abonner à Serge Belmont</a>
+      <p>Serge Belmont est un artiste virtuel. Sa voix et ses images sont créées avec l'aide de l'intelligence artificielle.</p>
+    </div>
+  </article>
+</main>
+
+<main id="casse" hidden>
+  <h1>Cette carte ne s'ouvre pas</h1>
+  <p>Le lien est sans doute incomplet. Demandez à la personne de vous le renvoyer en entier.</p>
+  <button class="gros" id="recommencer">Créer une carte</button>
+</main>
+
+<dialog id="envoi" aria-labelledby="envoi-t">
+  <h2 id="envoi-t">Votre carte est prête</h2>
+  <p id="envoi-p">Choisissez comment l'envoyer.</p>
+  <div class="envois">
+    <a class="gros" id="wa" target="_blank" rel="noopener">WhatsApp</a>
+    <button class="gros clair" id="partager">Messenger, SMS et autres</button>
+    <a class="gros clair" id="mail">E-mail</a>
+    <button class="gros clair" id="copier">Copier le lien</button>
+  </div>
+  <p id="essai" class="essai" hidden>Version d'essai : ce lien ne s'ouvre que sur cet ordinateur.</p>
+  <div class="bas"><a class="lien" id="voir" target="_blank" rel="noopener">Voir la carte</a><button class="lien" id="fermer">Modifier</button></div>
+</dialog>
+
+<script src="decors.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
