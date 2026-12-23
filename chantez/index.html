@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chantez avec Serge Belmont</title>
+<meta name="description" content="Chantez les chansons de Serge Belmont : les paroles en grand s'allument au fil de la musique, avec la traduction de votre choix.">
+<meta name="theme-color" content="#26060f">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="preload" href="/fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<main>
+  <header>
+    <a class="marque" href="/">Serge Belmont</a>
+    <h1 id="titre"></h1>
+  </header>
+
+  <section class="ecran" aria-label="La vidéo">
+    <div id="video"></div>
+    <button id="lancer">
+      <img id="affiche" alt="">
+      <span class="rond" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+      <b>Chanter avec Serge</b>
+      <small>La vidéo est lue par YouTube.</small>
+    </button>
+    <p id="souci" role="alert" hidden></p>
+  </section>
+
+  <div class="reglages">
+    <label for="langue">Traduction
+      <select id="langue"></select>
+    </label>
+    <div class="taille" role="group" aria-label="Taille des paroles">
+      <button id="moins" aria-label="Paroles plus petites">A</button>
+      <button id="plus" aria-label="Paroles plus grandes">A</button>
+    </div>
+  </div>
+
+  <section class="paroles" id="paroles" aria-label="Les paroles" tabindex="0">
+    <div id="depart" hidden><span id="barre"></span></div>
+    <ol id="lignes"></ol>
+  </section>
+  <button id="revenir" hidden>Revenir à la chanson</button>
+</main>
+<noscript>Cette page a besoin de JavaScript pour faire défiler les paroles.</noscript>
+<script src="app.js?v=1"></script>
+</body>
+</html>
