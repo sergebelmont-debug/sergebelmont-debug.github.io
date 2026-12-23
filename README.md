@@ -7,6 +7,9 @@ Site officiel de Serge Belmont : page d'accueil qui présente les deux jeux.
 - `/cartes/` : cartes en musique (HTML, CSS et JavaScript, sans serveur). Le message est dans le lien, après `#c=`.
   Compteur anonyme : `cartes/compteur.js`, à installer avec `supabase/cartes.sql`, visible dans `/stats/`.
   Ne jamais réordonner les listes `CHANSONS` et `DECORS` de `cartes/app.js` : les cartes déjà envoyées en dépendent.
+- `/chantez/` : les paroles en grand, au fil de la vidéo YouTube. Liste des chansons : `chantez/paroles/chansons.json` ;
+  paroles et traductions : `chantez/paroles/<chanson>/<langue>.json` (la langue d'origine contient aussi les `temps`).
+  Après une correction des paroles, augmenter `VERSION` dans `chantez/app.js` et le `?v=` de `chantez/index.html`.
 - Les jeux vivent dans leurs propres dépôts et sont servis sous ce domaine :
   - `/bubble-nostalgia/` : dépôt `bubble-nostalgia`
   - `/mots-fleches/` : dépôt `mots-fleches`
