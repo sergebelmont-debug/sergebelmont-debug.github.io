@@ -3,11 +3,20 @@
   const CHANSONS = [
     { id: '82vPWRMMdOY', titre: "Je t'aime", sous: "Pour dire l'essentiel", img: 'jetaime' },
     { id: 'TvesQ3Zd0TY', titre: "L'amour n'a pas d'âge", sous: 'Pour ceux qui s’aiment', img: 'amour' },
-    { id: '1YtnD-ct8Yw', titre: 'Il est encore temps', sous: "Pour donner de l'espoir", img: 'espoir' }
+    { id: '1YtnD-ct8Yw', titre: 'Il est encore temps', sous: "Pour donner de l'espoir", img: 'espoir' },
+    { id: '5j65FbMuA0s', titre: 'Douce nuit', sous: 'Le grand chant de Noël', img: 'doucenuit', noel: true },
+    { id: 'ekFLNmsNDX4', titre: 'Que revienne la lumière', sous: "Pour les soirs d'hiver", img: 'lumiere', noel: true },
+    { id: 'BulTOZ4DcLI', titre: "L'espoir renaît", sous: 'Pour se retrouver et pardonner', img: 'renait', noel: true },
+    { id: 'Av4lTKTCVMw', titre: 'Dors mon enfant', sous: 'Une berceuse de Noël', img: 'dors', noel: true }
   ];
   // L'ordre des chansons et des décors est inscrit dans les liens déjà envoyés : ajouter à la fin, ne jamais réordonner.
-  const DECORS = [['roses', 'Les roses'], ['etoiles', 'La nuit étoilée'], ['fete', "Paris en fête"]];
+  const DECORS = [['roses', 'Les roses'], ['etoiles', 'La nuit étoilée'], ['fete', "Paris en fête"],
+    ['village', 'Le village sous la neige', true], ['sapin', 'Le sapin illuminé', true], ['cheminee', 'Au coin du feu', true]];
+  // Du 15 novembre au 25 décembre, Noël passe en premier ; le reste de l'année, en dernier.
+  const jour = new Date(), saison = (jour.getMonth() === 10 && jour.getDate() >= 15) || (jour.getMonth() === 11 && jour.getDate() <= 25);
+  const ordre = (liste, estNoel) => liste.map((x, i) => [x, i]).sort((a, b) => (estNoel(b[0]) - estNoel(a[0])) * (saison ? 1 : -1) || a[1] - b[1]);
   const IDEES = [
+    ['Joyeux Noël', "Que cette nuit de Noël t'apporte la paix, la chaleur et beaucoup d'amour.\nJoyeux Noël !", 3, 3],
     ['Je t’aime', "Je ne te le dis pas assez souvent, alors cette chanson le fait pour moi.\nJe t'aime.", 0, 0],
     ['Bonne année', "Que cette nouvelle année t'apporte la santé, la joie et de beaux moments ensemble.\nBonne année !", 2, 2],
     ['Tu me manques', "La distance n'y change rien : je pense à toi tous les jours.\nTu me manques.", 0, 1],
@@ -44,18 +53,18 @@
   };
 
   /* ---- création ---- */
-  const etat = { s: 0, d: 0, pour: '', de: '', mot: '' };
+  const etat = { s: saison ? 3 : 0, d: saison ? 3 : 0, pour: '', de: '', mot: '' };
   let perso = '', arretApercu = null, arretFond = null, feuille;
   try { const g = decoder(localStorage.getItem('brouillon') || ''); if (g) Object.assign(etat, g); } catch { }
 
   const radio = (nom, i, contenu) => {
     const l = el('label', 'choix'), r = el('input'); r.type = 'radio'; r.name = nom; r.value = i; r.id = nom + i; l.append(r, contenu); return l;
   };
-  CHANSONS.forEach((s, i) => {
+  ordre(CHANSONS, s => !!s.noel).forEach(([s, i]) => {
     const b = el('span'), im = el('img'), t = el('span'); im.src = `images/${s.img}.jpg`; im.alt = '';
     t.append(el('b', '', s.titre), el('small', '', s.sous)); b.append(im, t); $('chansons').append(radio('s', i, b));
   });
-  DECORS.forEach(([cle, nom], i) => {
+  ordre(DECORS, d => !!d[2]).forEach(([[cle, nom], i]) => {
     const b = el('span'), v = el('span', 'vignette'); v.innerHTML = Decors.vignette(cle); b.append(v, el('span', '', nom)); $('decors').append(radio('d', i, b));
   });
 
@@ -67,7 +76,7 @@
   const decorer = () => { arretApercu?.(); arretApercu = Decors.monter($('apercu').querySelector('.scene'), DECORS[etat.d][0]); };
   const cocher = () => { $('s' + etat.s).checked = true; $('d' + etat.d).checked = true; };
 
-  IDEES.forEach(([nom, texte, s, d]) => {
+  ordre(IDEES, x => x[2] > 2).forEach(([[nom, texte, s, d]]) => {
     const b = el('button', '', nom); b.type = 'button';
     b.onclick = () => {
       if (etat.mot.trim() && !IDEES.some(x => x[1] === etat.mot)) perso = etat.mot;

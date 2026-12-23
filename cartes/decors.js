@@ -1,5 +1,5 @@
 'use strict';
-// Trois décors : un paysage SVG fixe + des particules sur canvas.
+// Les décors : un paysage SVG fixe + des particules sur canvas.
 const Decors = (() => {
   let uid = 0;
   const svg = (defs, corps) => `<svg viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>${defs}</defs>${corps}</svg>`;
@@ -43,6 +43,50 @@ const Decors = (() => {
         `<path fill="url(#t${i})" d="M452 930Q537 740 551 500L557 262h6L569 500Q583 740 668 930H618Q604 842 560 842Q516 842 502 930Z"/><path d="M560 262v-46" stroke="#ffdf9a" stroke-width="4"/>` +
         `<path d="M500 762h120v16H500ZM526 612h68v13h-68ZM546 420h28v8h-28Z" fill="#fff0c4"/><path d="M523 750L584 640M597 750L536 640M538 604L573 510M582 604L547 510" stroke="#7a2f55" stroke-width="5" opacity=".6"/>` + toits +
         `<path d="M0 950C240 910 520 960 800 915V1000H0Z" fill="#160a2e"/>`);
+    },
+    village(i) {
+      const maison = (x, y, l, h, t) => `<path d="M${x} ${y}V${y - h}H${x + l}V${y}Z" fill="${t}"/><path d="M${x + l * .68} ${y - h - 8}v-58h20v46Z" fill="#33283f"/><path d="M${x - 14} ${y - h + 6}L${x + l / 2} ${y - h - l * .5}L${x + l + 14} ${y - h + 6}Z" fill="#f4f8ff"/><path d="M${x - 14} ${y - h + 6}H${x + l + 14}v9H${x - 14}Z" fill="#b9cbec"/>` +
+        [.16, .6].map(k => `<rect class="clin" style="animation-duration:${5 + x % 5}s" x="${x + l * k}" y="${y - h + 30}" width="${l * .24}" height="${l * .28}" rx="3" fill="#ffd27a"/><path d="M${x + l * (k + .12)} ${y - h + 30}v${l * .28}M${x + l * k} ${y - h + 30 + l * .14}h${l * .24}" stroke="#7a4a32" stroke-width="3"/>`).join('');
+      const pin = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-9 0h18v-34h-18Z" fill="#2a2036"/>` +
+        [[0, 74, 90], [-52, 60, 84], [-100, 44, 76]].map(([b, l, h]) => `<path d="M${-l} ${b - 24}Q0 ${b - 6} ${l} ${b - 24}L0 ${b - 24 - h}Z" fill="#1c4a54"/><path d="M${-l * .62} ${b - 24 - h * .38}Q${-l * .3} ${b - h * .52} 0 ${b - 24 - h * .4}Q${l * .3} ${b - h * .52} ${l * .62} ${b - 24 - h * .38}L0 ${b - 24 - h}Z" fill="#eef5ff"/>`).join('') + '</g>';
+      return svg(ciel('v' + i, [0, '#071034'], [.4, '#1f3a82'], [.62, '#6f86c8']) + ciel('w' + i, [0, '#f5f9ff'], [1, '#a9bfe8']) + `<radialGradient id="h${i}"><stop offset="0" stop-color="#ffe9b0" stop-opacity=".75"/><stop offset="1" stop-color="#ffe9b0" stop-opacity="0"/></radialGradient>`,
+        `<rect width="800" height="1000" fill="url(#v${i})"/><circle cx="545" cy="150" r="150" fill="url(#h${i})"/><path class="clin" style="animation-duration:4s" d="M545 40L554 138L625 150L554 162L545 290L536 162L465 150L536 138Z" fill="#fff3cf"/>` +
+        `<path d="M0 470C120 390 220 440 330 400C470 350 600 430 800 370V700H0Z" fill="#8ea5dc"/><path d="M0 560C200 490 420 540 800 480V800H0Z" fill="#c9d8f5"/>` +
+        maison(70, 590, 112, 78, '#8a4f4a') + maison(560, 575, 118, 84, '#75506b') + maison(690, 610, 100, 70, '#8a4f4a') +
+        `<path d="M300 600V450H470V600Z" fill="#a9785f"/><path d="M286 456L385 366L484 456Z" fill="#f4f8ff"/><path d="M342 460V300H428V460Z" fill="#b98a6c"/><path d="M330 304L385 176L440 304Z" fill="#f4f8ff"/><path d="M385 182v-42M371 154h28" stroke="#ffe2a0" stroke-width="6"/><path d="M366 372v-28a19 19 0 0 1 38 0v28Z" fill="#ffd27a"/><path d="M360 600v-62a25 25 0 0 1 50 0v62Z" fill="#ffc261"/><circle cx="385" cy="428" r="17" fill="#ffd27a"/>` +
+        `<path d="M0 620C180 570 330 610 470 592C620 575 700 610 800 590V1000H0Z" fill="url(#w${i})"/><path d="M360 598C350 700 470 760 380 1000H520C560 800 430 720 410 598Z" fill="#ffe6b8" opacity=".5"/>` +
+        pin(255, 640, .7) + pin(528, 636, .62) + pin(60, 760, 1.25) + pin(740, 780, 1.35) + `<path d="M0 860C200 800 520 880 800 820V1000H0Z" fill="#dfe9fc"/>`);
+    },
+    sapin(i) {
+      const C = ['#ffd766', '#ff6f7f', '#fff4d8', '#7fd0ff']; let arbre = '', deco = '';
+      [[830, 330, 250], [690, 280, 230], [550, 226, 215], [415, 168, 200], [295, 108, 165]].forEach(([y, l, h], n) => {
+        let bord = `M400 ${y - h}C${400 + l * .25} ${y - h * .5} ${400 + l * .7} ${y - h * .2} ${400 + l} ${y}`;
+        for (let k = 0; k < 6; k++) { const x = 400 + l - (k + 1) * l / 3; bord += `Q${x + l / 6} ${y + 46} ${x} ${y + (k === 5 ? 0 : 14)}`; }
+        arbre += `<path d="${bord}C${400 - l * .7} ${y - h * .2} ${400 - l * .25} ${y - h * .5} 400 ${y - h}Z" fill="${n % 2 ? '#1d6b48' : '#175a3d'}" stroke="#0b3a28" stroke-opacity=".5" stroke-width="3"/>`;
+        const L = l * .78, yy = y - h * .24, q = 4 + (4 - n) * 2;
+        deco += `<path d="M${400 - L} ${yy}Q400 ${yy + 78} ${400 + L} ${yy}" fill="none" stroke="#e9b949" stroke-width="4" opacity=".75"/>`;
+        for (let k = 0; k <= q; k++) { const u = k / q, x = 400 - L + 2 * L * u, z = yy + 156 * u * (1 - u); deco += `<g class="clin" style="animation-delay:${-(k * .7 + n * .4) % 2.4}s"><circle cx="${x}" cy="${z}" r="17" fill="${C[(k + n) % 4]}" opacity=".25"/><circle cx="${x}" cy="${z}" r="7.5" fill="${C[(k + n) % 4]}"/></g>`; }
+        [-.5, .08, .56].forEach((u, k) => { if (n === 4 && k !== 1) return; const x = 400 + l * u, z = y - 6 + (k === 1 ? 8 : 0); deco += `<circle cx="${x}" cy="${z}" r="${21 - n * 1.5}" fill="${['#d8263f', '#e9b949', '#c9d9ee'][(k + n) % 3]}"/><circle cx="${x - 6}" cy="${z - 7}" r="5" fill="#fff" opacity=".7"/>`; });
+      });
+      const cadeau = (x, y, l, h, a, b) => `<path d="M${x} ${y}h${l}v${-h}h${-l}Z" fill="${a}"/><path d="M${x + l * .42} ${y}h${l * .16}v${-h}h${-l * .16}Z" fill="${b}"/><path d="M${x + l / 2} ${y - h}c-50-44-66 6 0 0c66 6 50-44 0 0Z" fill="none" stroke="${b}" stroke-width="9"/>`;
+      return svg(ciel('m' + i, [0, '#4c0d22'], [.75, '#8f2636'], [1, '#6b1a2b']) + `<radialGradient id="g${i}"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".6"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient>`,
+        `<rect width="800" height="1000" fill="url(#m${i})"/><path d="M0 890H800V1000H0Z" fill="#4a2018"/><circle cx="400" cy="330" r="460" fill="url(#g${i})"/><path d="M365 930V820h70v110Z" fill="#5a3322"/>${arbre}${deco}` +
+        `<circle cx="400" cy="118" r="110" fill="url(#g${i})"/><path d="M400 48L418 99L472 100L429 133L444 185L400 154L356 185L371 133L328 100L382 99Z" fill="#ffdc73" stroke="#fff3c9" stroke-width="4" stroke-linejoin="round"/>` +
+        cadeau(110, 950, 130, 100, '#f0dfc0', '#c22a42') + cadeau(255, 965, 100, 74, '#c22a42', '#ffd766') + cadeau(520, 960, 160, 116, '#24617a', '#ffe7ad'));
+    },
+    cheminee(i) {
+      let briques = '', houx = '';
+      for (let y = 0, r = 0; y < 1000; y += 44, r++) for (let x = r % 2 ? -50 : 0; x < 800; x += 100) briques += `<rect x="${x + 3}" y="${y + 3}" width="94" height="38" rx="4" fill="${['#7d3a2c', '#8a4433', '#733327'][(x / 50 + r * 2) % 3 | 0]}"/>`;
+      for (let k = 0; k <= 26; k++) { const u = k / 26, x = 70 + 660 * u, y = 262 + 34 * Math.abs(Math.sin(u * Math.PI * 3)); houx += `<path d="M${x - 30} ${y + 10}Q${x} ${y - 34} ${x + 30} ${y + 12}Q${x} ${y + 30} ${x - 30} ${y + 10}Z" fill="${k % 2 ? '#1d6b48' : '#2b8257'}"/>`; if (k % 2) houx += `<circle class="clin" style="animation-delay:${-k * .3}s" cx="${x}" cy="${y + 8}" r="9" fill="#ffe08a"/>`; else houx += `<circle cx="${x + 8}" cy="${y + 2}" r="8" fill="#d8263f"/>`; }
+      const bas = (x, a) => `<path d="M${x} 292h58v96c0 14 44 18 44 46c0 26-34 30-58 22c-30-10-44-24-44-52Z" fill="${a}"/><path d="M${x - 6} 284h70v30h-70Z" fill="#fff6e8"/>`;
+      const bougie = (x, h) => `<circle cx="${x}" cy="${212 - h}" r="60" fill="url(#k${i})"/><path d="M${x - 16} 226v${-h}h32v${h}Z" fill="#fff1d6"/><path class="flamme" d="M${x} ${168 - h}c16 26 14 48 0 50c-14-2-16-24 0-50Z" fill="#ffc64f"/>`;
+      const fl = (x, y, l, h, c) => `<path class="flamme" style="animation-delay:${-(x % 7) / 6}s" d="M${x} ${y - h}C${x + l * .2} ${y - h * .62} ${x + l * .62} ${y - h * .5} ${x + l * .5} ${y - h * .16}Q${x + l * .4} ${y} ${x} ${y}Q${x - l * .4} ${y} ${x - l * .5} ${y - h * .18}C${x - l * .6} ${y - h * .46} ${x - l * .1} ${y - h * .6} ${x} ${y - h}Z" fill="${c}"/>`;
+      return svg(`<radialGradient id="k${i}"><stop offset="0" stop-color="#ffd27a" stop-opacity=".75"/><stop offset="1" stop-color="#ffb04a" stop-opacity="0"/></radialGradient>` + ciel('o' + i, [0, '#1c0a0a'], [1, '#5a1c0c']) + ciel('b' + i, [0, '#8a5531'], [1, '#5a321c']),
+        `<rect width="800" height="1000" fill="#4f2119"/>${briques}<rect width="800" height="1000" fill="#1a0508" opacity=".3"/>` +
+        `<path d="M170 850V470Q170 350 400 350Q630 350 630 470V850Z" fill="url(#o${i})" stroke="#c9a184" stroke-width="22"/><circle cx="400" cy="680" r="330" fill="url(#k${i})"/>` +
+        fl(320, 815, 170, 300, '#f2622a') + fl(480, 815, 180, 330, '#f2622a') + fl(400, 815, 210, 400, '#ff8a2e') + fl(350, 815, 110, 210, '#ffbe45') + fl(450, 815, 120, 230, '#ffbe45') + fl(400, 815, 90, 170, '#fff0b0') +
+        `<path d="M240 800L550 836M560 800L250 836" stroke="#4a2715" stroke-width="38" stroke-linecap="round"/><path d="M0 860H800V1000H0Z" fill="#6d5a52"/><path d="M0 860H800v14H0Z" fill="#927c71"/>` +
+        `<path d="M30 226H770v44H30Z" fill="url(#b${i})"/><path d="M30 226H770v9H30Z" fill="#b57a4b"/>` + bas(92, '#c22a42') + bas(610, '#24704e') + houx + bougie(290, 74) + bougie(345, 48) + bougie(545, 62));
     }
   };
 
@@ -89,8 +133,26 @@ const Decors = (() => {
         });
         c.globalAlpha = 1;
       };
-    }
+    },
+    village(l, h) {
+      const p = Array.from({ length: Math.round(Math.min(190, 70 + l * h / 7000)) }, () => ({ x: al(0, l), y: al(-20, h), r: al(1, 3.6), a: al(0, 6) }));
+      return (c, dt, T) => {
+        c.fillStyle = '#fff';
+        p.forEach(q => { q.y += (14 + q.r * 15) * dt; if (q.y > h + 6) { q.y = -6; q.x = al(0, l); } c.globalAlpha = .4 + q.r * .15; c.beginPath(); c.arc(q.x + Math.sin(T * .7 + q.a) * q.r * 6, q.y, q.r, 0, 7); c.fill(); });
+        c.globalAlpha = 1;
+      };
+    },
+    sapin(l, h) { return poussiere(l, h, 46, 10, ['#ffe6a3', '#fff6dc', '#ffcf6b']); },
+    cheminee(l, h) { return poussiere(l, h, 40, 34, ['#ffb347', '#ff8a2e', '#ffe08a']); }
   };
+  // Poussière d'or ou braises qui montent
+  function poussiere(l, h, n, v, coul) {
+    const p = Array.from({ length: n }, () => ({ x: al(0, l), y: al(0, h), r: al(1, 2.8), a: al(0, 6), v: al(.5, 1.4) * v, c: coul[Math.random() * 3 | 0] }));
+    return (c, dt, T) => {
+      p.forEach(q => { q.y -= q.v * dt; if (q.y < -6) { q.y = h + 6; q.x = al(0, l); } c.globalAlpha = .25 + .65 * Math.abs(Math.sin(T * 1.2 + q.a)); c.fillStyle = q.c; c.beginPath(); c.arc(q.x + Math.sin(T * .8 + q.a) * 14, q.y, q.r, 0, 7); c.fill(); });
+      c.globalAlpha = 1;
+    };
+  }
 
   function monter(hote, nom) {
     hote.replaceChildren();
