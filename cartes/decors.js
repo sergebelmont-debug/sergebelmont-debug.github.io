@@ -2,7 +2,7 @@
 // Les décors : un paysage SVG fixe + des particules sur canvas.
 const Decors = (() => {
   let uid = 0;
-  const svg = (defs, corps) => `<svg viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>${defs}</defs>${corps}</svg>`;
+  const svg = (defs, corps, cadrage = 'xMidYMid') => `<svg viewBox="0 0 800 1000" preserveAspectRatio="${cadrage} slice" aria-hidden="true"><defs>${defs}</defs>${corps}</svg>`;
   const ciel = (id, ...c) => `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">${c.map(([o, k]) => `<stop offset="${o}" stop-color="${k}"/>`).join('')}</linearGradient>`;
 
   function rose(cx, cy, r, g) {
@@ -87,6 +87,27 @@ const Decors = (() => {
         fl(320, 815, 170, 300, '#f2622a') + fl(480, 815, 180, 330, '#f2622a') + fl(400, 815, 210, 400, '#ff8a2e') + fl(350, 815, 110, 210, '#ffbe45') + fl(450, 815, 120, 230, '#ffbe45') + fl(400, 815, 90, 170, '#fff0b0') +
         `<path d="M240 800L550 836M560 800L250 836" stroke="#4a2715" stroke-width="38" stroke-linecap="round"/><path d="M0 860H800V1000H0Z" fill="#6d5a52"/><path d="M0 860H800v14H0Z" fill="#927c71"/>` +
         `<path d="M30 226H770v44H30Z" fill="url(#b${i})"/><path d="M30 226H770v9H30Z" fill="#b57a4b"/>` + bas(92, '#c22a42') + bas(610, '#24704e') + houx + bougie(290, 74) + bougie(345, 48) + bougie(545, 62));
+    },
+    nouvelan(i) {
+      const X = 400, Y = 300, rad = a => (a - 90) * Math.PI / 180, pt = (r, a) => `${(X + r * Math.cos(rad(a))).toFixed(1)} ${(Y + r * Math.sin(rad(a))).toFixed(1)}`;
+      let tours = '', reperes = '', gerbes = '';
+      // Les toits de la ville, fenêtres allumées
+      [[0, 660, 96], [88, 610, 74], [156, 690, 90], [240, 640, 70], [500, 650, 82], [574, 700, 80], [646, 615, 76], [716, 670, 90]].forEach(([x, y, l], n) => {
+        tours += `<path d="M${x} 1000V${y}L${x + l / 2} ${y - (n % 2 ? 58 : 34)}L${x + l} ${y}V1000Z" fill="${n % 2 ? '#0c1b45' : '#10235a'}"/>`;
+        for (let r = 0; r < 4; r++) for (let k = 0; k < 2; k++) if ((n + r * 2 + k) % 3) tours += `<rect ${(n + r) % 4 ? '' : 'class="clin" style="animation-duration:5s"'} x="${x + l * (.24 + k * .32)}" y="${y + 26 + r * 50}" width="13" height="20" rx="2" fill="#ffd27a" opacity=".9"/>`;
+      });
+      ['XII', 'I', 'II', 'III', 'IIII', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'].forEach((n, k) => { const a = k * 30; reperes += `<text transform="translate(${pt(109, a)}) rotate(${a > 90 && a < 270 ? a + 180 : a})" text-anchor="middle" dominant-baseline="central" font-family="'Cormorant Garamond',Georgia,serif" font-weight="700" font-size="${k ? 31 : 40}" fill="${k ? '#3a2418' : '#a51237'}">${n}</text>`; });
+      for (let k = 0; k < 60; k++) reperes += `<path d="M${pt(136, k * 6)}L${pt(k % 5 ? 131 : 126, k * 6)}" stroke="#8a5a1e" stroke-width="${k % 5 ? 1.6 : 4}"/>`;
+      // Quelques gerbes fixes : elles restent visibles dans la vignette et sans animation
+      [[150, 190, 105, '#ffd27a'], [655, 150, 118, '#ff9fb6'], [700, 420, 78, '#bfe3ff'], [95, 430, 74, '#fff0c4']].forEach(([x, y, R, c]) => { for (let k = 0; k < 28; k++) { const a = k * Math.PI / 14, r = R * (k % 2 ? 1 : .68), u = Math.cos(a), v = Math.sin(a); gerbes += `<path d="M${(x + u * r * .3).toFixed(1)} ${(y + v * r * .3).toFixed(1)}L${(x + u * r).toFixed(1)} ${(y + v * r + 5).toFixed(1)}" stroke="${c}" stroke-width="3"/><circle cx="${(x + u * r * 1.09).toFixed(1)}" cy="${(y + v * r * 1.09 + 6).toFixed(1)}" r="3.2" fill="${c}"/>`; } });
+      const coupe = (x, a, s) => `<g transform="translate(${x} 700) rotate(${a}) scale(${s} 1)"><path d="M-34 -96C-36 0 -24 58 0 62C24 58 36 0 34 -96Z" fill="#eaf3ff" opacity=".28"/><path d="M-33 -52C-32 14 -20 52 0 56C20 52 32 14 33 -52Z" fill="url(#c${i})"/><ellipse cy="-52" rx="33" ry="7" fill="#fff3cf"/><path d="M-34 -96C-36 0 -24 58 0 62C24 58 36 0 34 -96" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="3"/><ellipse cy="-96" rx="34" ry="7" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="3"/><path d="M0 62V196" stroke="#e6f0ff" stroke-width="6"/><ellipse cy="200" rx="44" ry="9" fill="#e6f0ff" opacity=".85"/><path d="M-22 -40C-22 0 -16 26 -8 38" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="5" stroke-linecap="round"/>${[[8, 20, 4], [-4, -8, 3], [14, -26, 3.5], [2, 40, 3], [-12, 10, 2.6]].map(([u, v, r], k) => `<circle class="clin" style="animation-delay:${-k * .5}s" cx="${u}" cy="${v}" r="${r}" fill="#fff8dd"/>`).join('')}</g>`;
+      return svg(ciel('a' + i, [0, '#050b2c'], [.45, '#14307a'], [.72, '#4a4a9c'], [1, '#c98a86']) + ciel('d' + i, [0, '#fff0b8'], [.5, '#e0a93f'], [1, '#93601c']) + ciel('c' + i, [0, '#ffe08a'], [1, '#e9a02f']) + `<radialGradient id="e${i}"><stop offset="0" stop-color="#fffdf4"/><stop offset="1" stop-color="#f6e3b6"/></radialGradient><radialGradient id="l${i}"><stop offset=".45" stop-color="#ffd98a" stop-opacity=".6"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>`,
+        `<rect width="800" height="1000" fill="url(#a${i})"/><g opacity=".75" stroke-linecap="round">${gerbes}</g><circle cx="${X}" cy="${Y}" r="330" fill="url(#l${i})"/>${tours}` +
+        `<path d="M282 1000V500L252 470V446H548V470L518 500V1000Z" fill="#1a2c66"/><path d="M252 446H548V470H252Z" fill="#2b4390"/><path d="M322 1000V640a78 78 0 0 1 156 0V1000Z" fill="#0c1b45"/>` +
+        `<path d="M400 62L424 128H376Z" fill="url(#d${i})"/><circle cx="400" cy="58" r="11" fill="#ffe9a8"/><circle cx="${X}" cy="${Y}" r="176" fill="#0c1b45"/><circle cx="${X}" cy="${Y}" r="168" fill="url(#d${i})"/><circle cx="${X}" cy="${Y}" r="146" fill="#7a4b14"/><circle cx="${X}" cy="${Y}" r="141" fill="url(#e${i})"/>${reperes}` +
+        `<path class="aig-h" d="M391 312L394 232L382 226L400 192L418 226L406 232L409 312Z" fill="#2a1710"/><path class="aig-m" d="M394 326L396 190L400 168L404 190L406 326Z" fill="#a51237"/><circle cx="${X}" cy="${Y}" r="13" fill="url(#d${i})" stroke="#7a4b14" stroke-width="3"/>` +
+        coupe(352, 13, 1) + coupe(448, -13, -1) + `<g class="clin" fill="#fff6d4"><path d="M400 566L406 592L432 598L406 604L400 630L394 604L368 598L394 592Z"/></g>` +
+        `<path d="M0 925C220 885 560 945 800 900V1000H0Z" fill="#070f30"/>`, 'xMidYMin');
     }
   };
 
@@ -119,21 +140,7 @@ const Decors = (() => {
         }
       };
     },
-    fete(l, h) {
-      const C = ['#ffd27a', '#ff8fa3', '#fff3d6', '#9fd4ff']; let feux = [], prochain = 0;
-      const tire = () => { const x = al(.1, .9) * l, y = al(.07, .34) * h, c = C[Math.random() * 4 | 0], R = al(.13, .24) * Math.min(l, h); feux.push({ t: 0, c, p: Array.from({ length: 54 }, (_, i) => { const a = i * Math.PI * 2 / 27, k = i < 27 ? 1 : .55; return { x, y, vx: Math.cos(a) * R * k * al(.9, 1.1), vy: Math.sin(a) * R * k * al(.9, 1.1) }; }) }); };
-      return (c, dt, T) => {
-        if (T >= prochain) { tire(); prochain = T + al(.6, 1.3); }
-        feux = feux.filter(f => (f.t += dt) < 2);
-        c.lineCap = 'round';
-        feux.forEach(f => {
-          const e = 1 - Math.pow(1 - f.t / 2, 3), e0 = 1 - Math.pow(1 - Math.max(0, f.t - .13) / 2, 3), g = f.t * f.t * h * .018;
-          c.globalAlpha = Math.max(0, 1 - f.t / 2); c.strokeStyle = f.c; c.lineWidth = Math.max(1.6, l / 260); c.beginPath();
-          f.p.forEach(q => { c.moveTo(q.x + q.vx * e0, q.y + q.vy * e0 + g * .8); c.lineTo(q.x + q.vx * e, q.y + q.vy * e + g); }); c.stroke();
-        });
-        c.globalAlpha = 1;
-      };
-    },
+    fete(l, h) { return artifice(l, h, ['#ffd27a', '#ff8fa3', '#fff3d6', '#9fd4ff'], () => al(.1, .9), [.07, .34]); },
     village(l, h) {
       const p = Array.from({ length: Math.round(Math.min(190, 70 + l * h / 7000)) }, () => ({ x: al(0, l), y: al(-20, h), r: al(1, 3.6), a: al(0, 6) }));
       return (c, dt, T) => {
@@ -143,8 +150,34 @@ const Decors = (() => {
       };
     },
     sapin(l, h) { return poussiere(l, h, 46, 10, ['#ffe6a3', '#fff6dc', '#ffcf6b']); },
-    cheminee(l, h) { return poussiere(l, h, 40, 34, ['#ffb347', '#ff8a2e', '#ffe08a']); }
+    cheminee(l, h) { return poussiere(l, h, 40, 34, ['#ffb347', '#ff8a2e', '#ffe08a']); },
+    nouvelan(l, h) {
+      // Les feux partent sur les côtés pour laisser voir l'horloge ; les confettis tombent partout.
+      const feux = artifice(l, h, ['#ffd27a', '#ff8fb0', '#fff3d6', '#9fd4ff', '#c9f2c0'], () => Math.random() < .5 ? al(.03, .27) : al(.73, .97), [.06, .42]);
+      const C = ['#ffd766', '#fff1c2', '#e9b949', '#ff9fb6', '#cfe0ff'], u = Math.max(4, Math.min(9, l / 70));
+      const p = Array.from({ length: Math.round(Math.min(80, 26 + l / 18)) }, (_, k) => ({ x: al(0, l), y: al(-h * .3, h), t: al(.6, 1.2) * u, v: al(26, 64), a: al(0, 6), w: al(-2.4, 2.4), c: C[k % 5] }));
+      return (c, dt, T) => {
+        feux(c, dt, T);
+        p.forEach(q => { q.y += q.v * dt; q.a += q.w * dt; if (q.y > h + 12) { q.y = -12; q.x = al(0, l); } c.save(); c.translate(q.x + Math.sin(T + q.w * 4) * 14, q.y); c.rotate(q.a); c.scale(1, Math.cos(T * 2.4 + q.v)); c.fillStyle = q.c; c.fillRect(-q.t, -q.t * .45, q.t * 2, q.t * .9); c.restore(); });
+      };
+    }
   };
+  // Feux d'artifice : couleurs, abscisse au choix, hauteurs entre deux bornes
+  function artifice(l, h, C, ou, [haut, bas]) {
+    let feux = [], prochain = 0;
+    const tire = () => { const x = ou() * l, y = al(haut, bas) * h, c = C[Math.random() * C.length | 0], R = al(.13, .24) * Math.min(l, h); feux.push({ t: 0, c, p: Array.from({ length: 54 }, (_, i) => { const a = i * Math.PI * 2 / 27, k = i < 27 ? 1 : .55; return { x, y, vx: Math.cos(a) * R * k * al(.9, 1.1), vy: Math.sin(a) * R * k * al(.9, 1.1) }; }) }); };
+    return (c, dt, T) => {
+      if (T >= prochain) { tire(); prochain = T + al(.6, 1.3); }
+      feux = feux.filter(f => (f.t += dt) < 2);
+      c.lineCap = 'round';
+      feux.forEach(f => {
+        const e = 1 - Math.pow(1 - f.t / 2, 3), e0 = 1 - Math.pow(1 - Math.max(0, f.t - .13) / 2, 3), g = f.t * f.t * h * .018;
+        c.globalAlpha = Math.max(0, 1 - f.t / 2); c.strokeStyle = f.c; c.lineWidth = Math.max(1.6, l / 260); c.beginPath();
+        f.p.forEach(q => { c.moveTo(q.x + q.vx * e0, q.y + q.vy * e0 + g * .8); c.lineTo(q.x + q.vx * e, q.y + q.vy * e + g); }); c.stroke();
+      });
+      c.globalAlpha = 1;
+    };
+  }
   // Poussière d'or ou braises qui montent
   function poussiere(l, h, n, v, coul) {
     const p = Array.from({ length: n }, () => ({ x: al(0, l), y: al(0, h), r: al(1, 2.8), a: al(0, 6), v: al(.5, 1.4) * v, c: coul[Math.random() * 3 | 0] }));

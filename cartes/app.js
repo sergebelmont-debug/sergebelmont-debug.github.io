@@ -14,14 +14,17 @@
   ];
   // L'ordre des chansons et des décors est inscrit dans les liens déjà envoyés : ajouter à la fin, ne jamais réordonner.
   const DECORS = [['roses', 'Les roses'], ['etoiles', 'La nuit étoilée'], ['fete', "Paris en fête"],
-    ['village', 'Le village sous la neige', true], ['sapin', 'Le sapin illuminé', true], ['cheminee', 'Au coin du feu', true]];
-  // Du 15 novembre au 25 décembre, Noël passe en premier ; le reste de l'année, en dernier.
+    ['village', 'Le village sous la neige', 'noel'], ['sapin', 'Le sapin illuminé', 'noel'], ['cheminee', 'Au coin du feu', 'noel'],
+    ['nouvelan', 'La nuit du Nouvel An', 'an']];
+  // Noël passe en premier du 15 novembre au 25 décembre, le Nouvel An du 26 décembre au 31 janvier ; le reste de l'année, en dernier.
   const jour = new Date(), saison = (jour.getMonth() === 10 && jour.getDate() >= 15) || (jour.getMonth() === 11 && jour.getDate() <= 25);
-  const ordre = (liste, estNoel) => liste.map((x, i) => [x, i]).sort((a, b) => (estNoel(b[0]) - estNoel(a[0])) * (saison ? 1 : -1) || a[1] - b[1]);
+  const nouvelAn = jour.getMonth() === 0 || (jour.getMonth() === 11 && jour.getDate() > 25);
+  const rang = fete => fete === 'noel' ? (saison ? 0 : 4) : fete === 'an' ? (nouvelAn ? 0 : saison ? 1 : 3) : 2;
+  const ordre = (liste, fete) => liste.map((x, i) => [x, i]).sort((a, b) => rang(fete(a[0])) - rang(fete(b[0])) || a[1] - b[1]);
   const IDEES = [
     ['Joyeux Noël', "Que cette nuit de Noël t'apporte la paix, la chaleur et beaucoup d'amour.\nJoyeux Noël !", 3, 3],
     ['Je t’aime', "Je ne te le dis pas assez souvent, alors cette chanson le fait pour moi.\nJe t'aime.", 0, 0],
-    ['Bonne année', "Que cette nouvelle année t'apporte la santé, la joie et de beaux moments ensemble.\nBonne année !", 2, 2],
+    ['Bonne année', "Que cette nouvelle année t'apporte la santé, la joie et de beaux moments ensemble.\nBonne année !", 2, 6],
     ['Tu me manques', "La distance n'y change rien : je pense à toi tous les jours.\nTu me manques.", 0, 1],
     ['Courage', "Même après les jours difficiles, il reste de belles choses à vivre.\nJe suis là, avec toi.", 2, 1],
     ['Merci', "Merci pour ta présence, tes sourires et tout ce que tu fais sans même t'en rendre compte.", 1, 0]
@@ -57,18 +60,18 @@
   };
 
   /* ---- création ---- */
-  const etat = { s: saison ? 3 : 0, d: saison ? 3 : 0, pour: '', de: '', mot: '' };
+  const etat = { s: saison ? 3 : nouvelAn ? 2 : 0, d: saison ? 3 : nouvelAn ? 6 : 0, pour: '', de: '', mot: '' };
   let perso = '', arretApercu = null, arretFond = null, feuille;
   try { const g = decoder(localStorage.getItem('brouillon') || ''); if (g) Object.assign(etat, g); } catch { }
 
   const radio = (nom, i, contenu) => {
     const l = el('label', 'choix'), r = el('input'); r.type = 'radio'; r.name = nom; r.value = i; r.id = nom + i; l.append(r, contenu); return l;
   };
-  ordre(CHANSONS, s => !!s.noel).forEach(([s, i]) => {
+  ordre(CHANSONS, s => s.noel && 'noel').forEach(([s, i]) => {
     const b = el('span'), im = el('img'), t = el('span'); im.src = `/cartes/images/${s.img}.jpg`; im.alt = '';
     t.append(el('b', '', s.titre)); if (window.TITRES?.[s.img]) t.append(el('small', 'traduit', TITRES[s.img]), el('br')); t.append(el('small', '', T(s.sous))); b.append(im, t); $('chansons').append(radio('s', i, b));
   });
-  ordre(DECORS, d => !!d[2]).forEach(([[cle, nom], i]) => {
+  ordre(DECORS, d => d[2]).forEach(([[cle, nom], i]) => {
     const b = el('span'), v = el('span', 'vignette'); v.innerHTML = Decors.vignette(cle); b.append(v, el('span', '', T(nom))); $('decors').append(radio('d', i, b));
   });
 
@@ -80,7 +83,7 @@
   const decorer = () => { arretApercu?.(); arretApercu = Decors.monter($('apercu').querySelector('.scene'), DECORS[etat.d][0]); };
   const cocher = () => { $('s' + etat.s).checked = true; $('d' + etat.d).checked = true; };
 
-  ordre(IDEES, x => x[2] > 2).forEach(([[nom, francais, s, d]]) => {
+  ordre(IDEES, x => DECORS[x[3]][2]).forEach(([[nom, francais, s, d]]) => {
     const b = el('button', '', T(nom)), texte = T(francais); b.type = 'button';
     b.onclick = () => {
       if (etat.mot.trim() && !IDEES.some(x => T(x[1]) === etat.mot)) perso = etat.mot;
