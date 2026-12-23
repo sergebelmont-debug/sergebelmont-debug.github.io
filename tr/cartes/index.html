@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Serge Belmont'un kartları</title>
+<meta name="description" content="Birkaç söz yazın, bir Serge Belmont şarkısı seçin ve sevdiğiniz birine müzikli bir kart gönderin.">
+<meta property="og:title" content="Müzikli bir kart sizi bekliyor">
+<meta property="og:description" content="Birkaç söz ve bir Serge Belmont şarkısı, yalnızca sizin için.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Serge Belmont">
+<meta property="og:url" content="https://sergebelmont.com/tr/cartes/">
+<meta property="og:image" content="https://sergebelmont.com/images/partage-cartes.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#6b0f2a">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="preload" href="/fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<!--liens--><link rel="canonical" href="https://sergebelmont.com/tr/cartes/"><link rel="alternate" hreflang="fr" href="https://sergebelmont.com/cartes/"><link rel="alternate" hreflang="en" href="https://sergebelmont.com/en/cartes/"><link rel="alternate" hreflang="ru" href="https://sergebelmont.com/ru/cartes/"><link rel="alternate" hreflang="es" href="https://sergebelmont.com/es/cartes/"><link rel="alternate" hreflang="pt" href="https://sergebelmont.com/pt/cartes/"><link rel="alternate" hreflang="pl" href="https://sergebelmont.com/pl/cartes/"><link rel="alternate" hreflang="tr" href="https://sergebelmont.com/tr/cartes/"><link rel="alternate" hreflang="ro" href="https://sergebelmont.com/ro/cartes/"><link rel="alternate" hreflang="de" href="https://sergebelmont.com/de/cartes/"><link rel="alternate" hreflang="it" href="https://sergebelmont.com/it/cartes/"><link rel="alternate" hreflang="nl" href="https://sergebelmont.com/nl/cartes/"><!--/liens-->
+<script src="/langues/langue.js?v=1"></script>
+<link rel="stylesheet" href="/langues/langue.css?v=2">
+<link rel="stylesheet" href="/cartes/style.css?v=3">
+</head>
+<body>
+
+<main id="creer" hidden>
+  <!--langues--><details class="langues"><summary aria-label="Dil : Türkçe"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg><span>Türkçe</span></summary><nav aria-label="Dil"><a href="/cartes/" hreflang="fr" lang="fr">Français</a><a href="/en/cartes/" hreflang="en" lang="en">English</a><a href="/ru/cartes/" hreflang="ru" lang="ru">Русский</a><a href="/es/cartes/" hreflang="es" lang="es">Español</a><a href="/pt/cartes/" hreflang="pt" lang="pt">Português</a><a href="/pl/cartes/" hreflang="pl" lang="pl">Polski</a><a href="/tr/cartes/" hreflang="tr" lang="tr" aria-current="page">Türkçe</a><a href="/ro/cartes/" hreflang="ro" lang="ro">Română</a><a href="/de/cartes/" hreflang="de" lang="de">Deutsch</a><a href="/it/cartes/" hreflang="it" lang="it">Italiano</a><a href="/nl/cartes/" hreflang="nl" lang="nl">Nederlands</a></nav></details><!--/langues-->
+  <header class="tete">
+    <a class="marque" href="/tr/">Serge Belmont</a>
+    <h1>Sevdiğiniz birine bir şarkı armağan edin</h1>
+    <p>Hareketli bir kart, sizin sözleriniz, bir şarkı. Ücretsiz ve kayıt gerekmez.</p>
+  </header>
+
+  <section class="apercu" aria-label="Kartınızın önizlemesi">
+    <div class="carte" id="apercu"></div>
+  </section>
+
+  <form class="form" id="form" novalidate>
+    <fieldset>
+      <legend>Şarkı</legend>
+      <div class="chansons" id="chansons"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Sahne</legend>
+      <div class="decors" id="decors"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Sözleriniz</legend>
+      <div class="duo">
+        <label for="pour">Kime<input id="pour" maxlength="40" autocomplete="off" placeholder="Onun adı"></label>
+        <label for="de">Kimden<input id="de" maxlength="40" autocomplete="off" placeholder="Sizin adınız"></label>
+      </div>
+      <p class="aide" id="aide-idees">Bir fikre mi ihtiyacınız var? Bir temaya dokunun, sonra metni değiştirin.</p>
+      <div class="idees" id="idees" role="group" aria-labelledby="aide-idees"></div>
+      <label for="mot">Mesajınız<textarea id="mot" rows="5" maxlength="400" aria-describedby="compte erreur"></textarea></label>
+      <div class="sous"><button type="button" class="lien" id="remettre" hidden>Metnimi geri getir</button><span id="compte"></span></div>
+      <p class="erreur" id="erreur" role="alert"></p>
+    </fieldset>
+    <button class="gros" type="submit">Kartımı hazırla</button>
+    <p class="note">Mesajınız bağlantının kendisinde yazılıdır: biz kaydetmeyiz. Bağlantıya sahip olan herkes okuyabilir.</p>
+  </form>
+
+  <footer class="pied">
+    <a href="https://www.youtube.com/@SergeBelmont" target="_blank" rel="noopener">Serge'i YouTube'da dinleyin</a> · <a href="/tr/">Ana sayfa</a> · <a href="/confidentialite/#english">Gizlilik</a> · <a href="/mentions-legales/">Yasal bilgiler</a>
+  </footer>
+</main>
+
+<main id="recevoir" hidden>
+  <div class="fond" id="fond"></div>
+  <button class="enveloppe" id="enveloppe">
+    <span class="env-corps">
+      <span class="env-rabat"></span>
+      <span class="timbre"><img src="/cartes/images/timbre.jpg" alt=""></span>
+      <span class="env-nom" id="env-nom"></span>
+    </span>
+    <span class="env-aide">Açmak için zarfa dokunun</span>
+    <span class="env-yt">Şarkı YouTube tarafından çalınacak.</span>
+  </button>
+  <article class="ouverte" id="ouverte" hidden tabindex="-1" aria-label="Kartınız">
+    <div class="papier" id="papier"></div>
+    <div class="lecteur"><div id="video"></div><a id="surYT" target="_blank" rel="noopener"></a></div>
+    <div class="suite">
+      <button class="gros" id="repondre">Ben de bir kart göndereyim</button>
+      <a class="second" href="https://www.youtube.com/@SergeBelmont?sub_confirmation=1" target="_blank" rel="noopener">Serge Belmont'a abone ol</a>
+    </div>
+  </article>
+</main>
+
+<main id="casse" hidden>
+  <h1>Bu kart açılmıyor</h1>
+  <p>Bağlantı büyük olasılıkla eksik. Gönderen kişiden bağlantının tamamını yeniden göndermesini isteyin.</p>
+  <button class="gros" id="recommencer">Kart oluştur</button>
+</main>
+
+<dialog id="envoi" aria-labelledby="envoi-t">
+  <h2 id="envoi-t">Kartınız hazır</h2>
+  <p id="envoi-p">Nasıl göndereceğinizi seçin.</p>
+  <div class="envois">
+    <a class="gros" id="wa" target="_blank" rel="noopener">WhatsApp</a>
+    <button class="gros clair" id="partager">Messenger, SMS ve diğerleri</button>
+    <a class="gros clair" id="mail">E-posta</a>
+    <button class="gros clair" id="copier">Bağlantıyı kopyala</button>
+  </div>
+  <p id="essai" class="essai" hidden>Version d'essai : ce lien ne s'ouvre que sur cet ordinateur.</p>
+  <div class="bas"><a class="lien" id="voir" target="_blank" rel="noopener">Kartı gör</a><button class="lien" id="fermer">Değiştir</button></div>
+</dialog>
+
+<script>window.TEXTES={"Pour dire l'essentiel":"En önemli şeyi söylemek için","Pour ceux qui s’aiment":"Birbirini sevenler için","Pour donner de l'espoir":"Umut vermek için","Le grand chant de Noël":"Büyük Noel ilahisi","Pour les soirs d'hiver":"Kış akşamları için","Pour se retrouver et pardonner":"Yeniden kavuşmak ve affetmek için","Une berceuse de Noël":"Bir Noel ninnisi","Les roses":"Güller","La nuit étoilée":"Yıldızlı gece","Paris en fête":"Paris kutluyor","Le village sous la neige":"Karlı köy","Le sapin illuminé":"Işıklı çam ağacı","Au coin du feu":"Şömine başında","Joyeux Noël":"Mutlu Noeller","Que cette nuit de Noël t'apporte la paix, la chaleur et beaucoup d'amour.\nJoyeux Noël !":"Bu Noel gecesi sana huzur, sıcaklık ve bolca sevgi getirsin.\nMutlu Noeller!","Je t’aime":"Seni seviyorum","Je ne te le dis pas assez souvent, alors cette chanson le fait pour moi.\nJe t'aime.":"Bunu sana yeterince söylemiyorum, bu yüzden bu şarkı benim yerime söylüyor.\nSeni seviyorum.","Bonne année":"Mutlu yıllar","Que cette nouvelle année t'apporte la santé, la joie et de beaux moments ensemble.\nBonne année !":"Yeni yıl sana sağlık, neşe ve birlikte güzel anlar getirsin.\nMutlu yıllar!","Tu me manques":"Seni özledim","La distance n'y change rien : je pense à toi tous les jours.\nTu me manques.":"Mesafe hiçbir şeyi değiştirmiyor: her gün seni düşünüyorum.\nSeni özledim.","Courage":"Güçlü ol","Même après les jours difficiles, il reste de belles choses à vivre.\nJe suis là, avec toi.":"Zor günlerden sonra bile yaşanacak güzel şeyler var.\nBen buradayım, yanındayım.","Merci":"Teşekkürler","Merci pour ta présence, tes sourires et tout ce que tu fais sans même t'en rendre compte.":"Varlığın, gülümsemelerin ve farkında bile olmadan yaptığın her şey için teşekkür ederim.","Pour {nom}":"{nom} için","Pour toi":"Senin için","Votre message apparaîtra ici.":"Mesajınız burada görünecek.","Écrivez quelques mots avant de préparer la carte.":"Kartı hazırlamadan önce birkaç söz yazın.","{nom}, une carte en musique 💌":"{nom}, sana müzikli bir kart 💌","Une carte en musique 💌":"Sana müzikli bir kart 💌","Une carte en musique":"Müzikli bir kart","Copier le lien":"Bağlantıyı kopyala","Lien copié":"Bağlantı kopyalandı","Copiez ce lien :":"Bu bağlantıyı kopyalayın:","{titre}, chanson de Serge Belmont":"{titre}, bir Serge Belmont şarkısı","« {titre} », à écouter aussi sur YouTube":"“{titre}”, YouTube'da da dinleyin"};window.TITRES={"jetaime":"Seni seviyorum","amour":"Aşkın yaşı yoktur","espoir":"Yaşamak için hâlâ vakit var","pardonne":"Affet beni","orangers":"Portakal ağaçlarının kokusu","priere":"Duamı duy","garde":"Bana bir yer ayır","lettre":"Mektup","marionnettiste":"Kuklacı","bal":"Balo","mains":"Annemin elleri","grandis":"Çok hızlı büyüme","photo":"Eski fotoğraf","village":"Köy","lampadaires":"Sokak lambalarının altında","doucenuit":"Sessiz gece","lumiere":"Işık geri dönsün","renait":"Umut yeniden doğuyor","dors":"Uyu yavrum"}</script>
+<script src="/cartes/decors.js?v=2"></script>
+<script src="/cartes/compteur.js?v=3"></script>
+<script src="/cartes/app.js?v=3"></script>
+</body>
+</html>

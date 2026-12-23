@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Felicitările lui Serge Belmont</title>
+<meta name="description" content="Scrieți câteva cuvinte, alegeți un cântec de Serge Belmont și trimiteți o felicitare muzicală cuiva drag.">
+<meta property="og:title" content="Vă așteaptă o felicitare muzicală">
+<meta property="og:description" content="Câteva cuvinte și un cântec de Serge Belmont, doar pentru dumneavoastră.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Serge Belmont">
+<meta property="og:url" content="https://sergebelmont.com/ro/cartes/">
+<meta property="og:image" content="https://sergebelmont.com/images/partage-cartes.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ro_RO">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#6b0f2a">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="preload" href="/fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<!--liens--><link rel="canonical" href="https://sergebelmont.com/ro/cartes/"><link rel="alternate" hreflang="fr" href="https://sergebelmont.com/cartes/"><link rel="alternate" hreflang="en" href="https://sergebelmont.com/en/cartes/"><link rel="alternate" hreflang="ru" href="https://sergebelmont.com/ru/cartes/"><link rel="alternate" hreflang="es" href="https://sergebelmont.com/es/cartes/"><link rel="alternate" hreflang="pt" href="https://sergebelmont.com/pt/cartes/"><link rel="alternate" hreflang="pl" href="https://sergebelmont.com/pl/cartes/"><link rel="alternate" hreflang="tr" href="https://sergebelmont.com/tr/cartes/"><link rel="alternate" hreflang="ro" href="https://sergebelmont.com/ro/cartes/"><link rel="alternate" hreflang="de" href="https://sergebelmont.com/de/cartes/"><link rel="alternate" hreflang="it" href="https://sergebelmont.com/it/cartes/"><link rel="alternate" hreflang="nl" href="https://sergebelmont.com/nl/cartes/"><!--/liens-->
+<script src="/langues/langue.js?v=1"></script>
+<link rel="stylesheet" href="/langues/langue.css?v=2">
+<link rel="stylesheet" href="/cartes/style.css?v=3">
+</head>
+<body>
+
+<main id="creer" hidden>
+  <!--langues--><details class="langues"><summary aria-label="Limbă : Română"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg><span>Română</span></summary><nav aria-label="Limbă"><a href="/cartes/" hreflang="fr" lang="fr">Français</a><a href="/en/cartes/" hreflang="en" lang="en">English</a><a href="/ru/cartes/" hreflang="ru" lang="ru">Русский</a><a href="/es/cartes/" hreflang="es" lang="es">Español</a><a href="/pt/cartes/" hreflang="pt" lang="pt">Português</a><a href="/pl/cartes/" hreflang="pl" lang="pl">Polski</a><a href="/tr/cartes/" hreflang="tr" lang="tr">Türkçe</a><a href="/ro/cartes/" hreflang="ro" lang="ro" aria-current="page">Română</a><a href="/de/cartes/" hreflang="de" lang="de">Deutsch</a><a href="/it/cartes/" hreflang="it" lang="it">Italiano</a><a href="/nl/cartes/" hreflang="nl" lang="nl">Nederlands</a></nav></details><!--/langues-->
+  <header class="tete">
+    <a class="marque" href="/ro/">Serge Belmont</a>
+    <h1>Dăruiți un cântec cuiva drag</h1>
+    <p>O felicitare animată, cuvintele dumneavoastră, un cântec. Gratuit și fără înregistrare.</p>
+  </header>
+
+  <section class="apercu" aria-label="Previzualizarea felicitării">
+    <div class="carte" id="apercu"></div>
+  </section>
+
+  <form class="form" id="form" novalidate>
+    <fieldset>
+      <legend>Cântecul</legend>
+      <div class="chansons" id="chansons"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Decorul</legend>
+      <div class="decors" id="decors"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Cuvintele dumneavoastră</legend>
+      <div class="duo">
+        <label for="pour">Pentru<input id="pour" maxlength="40" autocomplete="off" placeholder="Prenumele persoanei"></label>
+        <label for="de">Din partea<input id="de" maxlength="40" autocomplete="off" placeholder="Prenumele dumneavoastră"></label>
+      </div>
+      <p class="aide" id="aide-idees">Aveți nevoie de o idee? Atingeți o temă, apoi modificați textul.</p>
+      <div class="idees" id="idees" role="group" aria-labelledby="aide-idees"></div>
+      <label for="mot">Mesajul dumneavoastră<textarea id="mot" rows="5" maxlength="400" aria-describedby="compte erreur"></textarea></label>
+      <div class="sous"><button type="button" class="lien" id="remettre" hidden>Înapoi la textul meu</button><span id="compte"></span></div>
+      <p class="erreur" id="erreur" role="alert"></p>
+    </fieldset>
+    <button class="gros" type="submit">Pregătește felicitarea</button>
+    <p class="note">Mesajul este scris chiar în link: noi nu îl păstrăm. Oricine are linkul îl poate citi.</p>
+  </form>
+
+  <footer class="pied">
+    <a href="https://www.youtube.com/@SergeBelmont" target="_blank" rel="noopener">Ascultați-l pe Serge pe YouTube</a> · <a href="/ro/">Acasă</a> · <a href="/confidentialite/#english">Confidențialitate</a> · <a href="/mentions-legales/">Mențiuni legale</a>
+  </footer>
+</main>
+
+<main id="recevoir" hidden>
+  <div class="fond" id="fond"></div>
+  <button class="enveloppe" id="enveloppe">
+    <span class="env-corps">
+      <span class="env-rabat"></span>
+      <span class="timbre"><img src="/cartes/images/timbre.jpg" alt=""></span>
+      <span class="env-nom" id="env-nom"></span>
+    </span>
+    <span class="env-aide">Atingeți plicul pentru a-l deschide</span>
+    <span class="env-yt">Cântecul va fi redat de YouTube.</span>
+  </button>
+  <article class="ouverte" id="ouverte" hidden tabindex="-1" aria-label="Felicitarea dumneavoastră">
+    <div class="papier" id="papier"></div>
+    <div class="lecteur"><div id="video"></div><a id="surYT" target="_blank" rel="noopener"></a></div>
+    <div class="suite">
+      <button class="gros" id="repondre">Trimit și eu o felicitare</button>
+      <a class="second" href="https://www.youtube.com/@SergeBelmont?sub_confirmation=1" target="_blank" rel="noopener">Abonați-vă la Serge Belmont</a>
+    </div>
+  </article>
+</main>
+
+<main id="casse" hidden>
+  <h1>Această felicitare nu se deschide</h1>
+  <p>Probabil că linkul este incomplet. Rugați persoana să vi-l trimită din nou, întreg.</p>
+  <button class="gros" id="recommencer">Creați o felicitare</button>
+</main>
+
+<dialog id="envoi" aria-labelledby="envoi-t">
+  <h2 id="envoi-t">Felicitarea este gata</h2>
+  <p id="envoi-p">Alegeți cum o trimiteți.</p>
+  <div class="envois">
+    <a class="gros" id="wa" target="_blank" rel="noopener">WhatsApp</a>
+    <button class="gros clair" id="partager">Messenger, SMS și altele</button>
+    <a class="gros clair" id="mail">E-mail</a>
+    <button class="gros clair" id="copier">Copiază linkul</button>
+  </div>
+  <p id="essai" class="essai" hidden>Version d'essai : ce lien ne s'ouvre que sur cet ordinateur.</p>
+  <div class="bas"><a class="lien" id="voir" target="_blank" rel="noopener">Vezi felicitarea</a><button class="lien" id="fermer">Modifică</button></div>
+</dialog>
+
+<script>window.TEXTES={"Pour dire l'essentiel":"Pentru a spune esențialul","Pour ceux qui s’aiment":"Pentru cei care se iubesc","Pour donner de l'espoir":"Pentru a dărui speranță","Le grand chant de Noël":"Marele cântec de Crăciun","Pour les soirs d'hiver":"Pentru serile de iarnă","Pour se retrouver et pardonner":"Pentru regăsire și iertare","Une berceuse de Noël":"Un cântec de leagăn de Crăciun","Les roses":"Trandafirii","La nuit étoilée":"Noaptea înstelată","Paris en fête":"Paris în sărbătoare","Le village sous la neige":"Satul sub zăpadă","Le sapin illuminé":"Bradul luminat","Au coin du feu":"La gura sobei","Joyeux Noël":"Crăciun fericit","Que cette nuit de Noël t'apporte la paix, la chaleur et beaucoup d'amour.\nJoyeux Noël !":"Fie ca această noapte de Crăciun să-ți aducă pace, căldură și multă iubire.\nCrăciun fericit!","Je t’aime":"Te iubesc","Je ne te le dis pas assez souvent, alors cette chanson le fait pour moi.\nJe t'aime.":"Nu ți-o spun destul de des, așa că acest cântec o face pentru mine.\nTe iubesc.","Bonne année":"La mulți ani","Que cette nouvelle année t'apporte la santé, la joie et de beaux moments ensemble.\nBonne année !":"Fie ca noul an să-ți aducă sănătate, bucurie și clipe frumoase împreună.\nLa mulți ani!","Tu me manques":"Mi-e dor de tine","La distance n'y change rien : je pense à toi tous les jours.\nTu me manques.":"Distanța nu schimbă nimic: mă gândesc la tine în fiecare zi.\nMi-e dor de tine.","Courage":"Curaj","Même après les jours difficiles, il reste de belles choses à vivre.\nJe suis là, avec toi.":"Chiar și după zilele grele, mai sunt lucruri frumoase de trăit.\nSunt aici, alături de tine.","Merci":"Mulțumesc","Merci pour ta présence, tes sourires et tout ce que tu fais sans même t'en rendre compte.":"Îți mulțumesc că exiști, pentru zâmbetele tale și pentru tot ce faci fără să-ți dai seama.","Pour {nom}":"Pentru {nom}","Pour toi":"Pentru tine","Votre message apparaîtra ici.":"Mesajul va apărea aici.","Écrivez quelques mots avant de préparer la carte.":"Scrieți câteva cuvinte înainte de a pregăti felicitarea.","{nom}, une carte en musique 💌":"{nom}, o felicitare muzicală pentru tine 💌","Une carte en musique 💌":"O felicitare muzicală pentru tine 💌","Une carte en musique":"O felicitare muzicală","Copier le lien":"Copiază linkul","Lien copié":"Link copiat","Copiez ce lien :":"Copiați acest link:","{titre}, chanson de Serge Belmont":"{titre}, cântec de Serge Belmont","« {titre} », à écouter aussi sur YouTube":"„{titre}”, și pe YouTube"};window.TITRES={"jetaime":"Te iubesc","amour":"Iubirea nu are vârstă","espoir":"Încă mai e timp să trăim","pardonne":"Iartă-mă","orangers":"Parfumul portocalilor","priere":"Ascultă-mi ruga","garde":"Păstrează-mi un loc","lettre":"Scrisoarea","marionnettiste":"Păpușarul","bal":"Balul","mains":"Mâinile mamei mele","grandis":"Nu crește prea repede","photo":"Fotografia veche","village":"Satul","lampadaires":"Sub felinare","doucenuit":"Noapte lină","lumiere":"Să revină lumina","renait":"Speranța renaște","dors":"Dormi copilul meu"}</script>
+<script src="/cartes/decors.js?v=2"></script>
+<script src="/cartes/compteur.js?v=3"></script>
+<script src="/cartes/app.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Canta con Serge Belmont</title>
+<meta name="description" content="Canta le canzoni di Serge Belmont: le parole si illuminano in grande a tempo di musica, con la traduzione che preferisci.">
+<meta property="og:title" content="Canta con Serge Belmont">
+<meta property="og:description" content="Le parole si illuminano in grande a tempo di musica, con la traduzione che preferisci.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sergebelmont.com/it/chantez/">
+<meta property="og:image" content="https://sergebelmont.com/images/partage-musique.jpg">
+<meta property="og:locale" content="it_IT">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#26060f">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="preload" href="/fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<!--liens--><link rel="canonical" href="https://sergebelmont.com/it/chantez/"><link rel="alternate" hreflang="fr" href="https://sergebelmont.com/chantez/"><link rel="alternate" hreflang="en" href="https://sergebelmont.com/en/chantez/"><link rel="alternate" hreflang="ru" href="https://sergebelmont.com/ru/chantez/"><link rel="alternate" hreflang="es" href="https://sergebelmont.com/es/chantez/"><link rel="alternate" hreflang="pt" href="https://sergebelmont.com/pt/chantez/"><link rel="alternate" hreflang="pl" href="https://sergebelmont.com/pl/chantez/"><link rel="alternate" hreflang="tr" href="https://sergebelmont.com/tr/chantez/"><link rel="alternate" hreflang="ro" href="https://sergebelmont.com/ro/chantez/"><link rel="alternate" hreflang="de" href="https://sergebelmont.com/de/chantez/"><link rel="alternate" hreflang="it" href="https://sergebelmont.com/it/chantez/"><link rel="alternate" hreflang="nl" href="https://sergebelmont.com/nl/chantez/"><!--/liens-->
+<script src="/langues/langue.js?v=1"></script>
+<link rel="stylesheet" href="/langues/langue.css?v=2">
+<link rel="stylesheet" href="/chantez/style.css?v=4">
+</head>
+<body>
+<main id="liste" hidden>
+  <!--langues--><details class="langues"><summary aria-label="Lingua : Italiano"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg><span>Italiano</span></summary><nav aria-label="Lingua"><a href="/chantez/" hreflang="fr" lang="fr">Français</a><a href="/en/chantez/" hreflang="en" lang="en">English</a><a href="/ru/chantez/" hreflang="ru" lang="ru">Русский</a><a href="/es/chantez/" hreflang="es" lang="es">Español</a><a href="/pt/chantez/" hreflang="pt" lang="pt">Português</a><a href="/pl/chantez/" hreflang="pl" lang="pl">Polski</a><a href="/tr/chantez/" hreflang="tr" lang="tr">Türkçe</a><a href="/ro/chantez/" hreflang="ro" lang="ro">Română</a><a href="/de/chantez/" hreflang="de" lang="de">Deutsch</a><a href="/it/chantez/" hreflang="it" lang="it" aria-current="page">Italiano</a><a href="/nl/chantez/" hreflang="nl" lang="nl">Nederlands</a></nav></details><!--/langues-->
+  <header>
+    <a class="marque" href="/it/">Serge Belmont</a>
+    <h1>Canta con Serge</h1>
+    <p>Scegli una canzone: le parole si illuminano in grande a tempo di musica.</p>
+  </header>
+  <div id="groupes"></div>
+  <footer><a href="/it/">Home</a> · <a href="/it/cartes/">Biglietti musicali</a> · <a href="/confidentialite/#english">Privacy</a> · <a href="/mentions-legales/">Note legali</a></footer>
+</main>
+
+<main id="scene" hidden>
+  <header>
+    <a class="retour" href="#" id="retour"><span aria-hidden="true">‹</span> Le canzoni</a>
+    <h1 id="titre"></h1>
+  </header>
+
+  <section class="ecran" aria-label="Il video">
+    <div id="video"></div>
+    <button id="lancer">
+      <img id="affiche" alt="">
+      <span class="rond" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+      <b>Canta con Serge</b>
+      <small>Il video è riprodotto da YouTube.</small>
+    </button>
+    <div id="fin" hidden>
+      <button class="or" id="suivante"></button>
+      <button class="clair" id="rejouer">Canta di nuovo questa</button>
+    </div>
+    <p id="souci" role="alert" hidden></p>
+  </section>
+
+  <div class="reglages">
+    <label for="langue">Traduzione
+      <select id="langue"></select>
+    </label>
+    <div class="taille" role="group" aria-label="Dimensione del testo">
+      <button id="moins" aria-label="Testo più piccolo">A</button>
+      <button id="plus" aria-label="Testo più grande">A</button>
+    </div>
+  </div>
+
+  <section class="paroles" id="paroles" aria-label="Il testo" tabindex="0">
+    <div id="depart" hidden><span id="barre"></span></div>
+    <ol id="lignes"></ol>
+  </section>
+  <button id="revenir" hidden>Torna alla canzone</button>
+</main>
+<noscript>Questa pagina ha bisogno di JavaScript per far scorrere il testo.</noscript>
+<script>window.TEXTES={"Chantez avec Serge Belmont":"Canta con Serge Belmont","Écouter la chanson sur YouTube":"Ascolta la canzone su YouTube","La vidéo ne se charge pas ici.":"Il video non si carica qui.","Chansons de Noël":"Canzoni di Natale","Toutes les autres":"Tutte le altre","Ses chansons":"Le sue canzoni","Chanson suivante : {titre}":"Prossima canzone: {titre}","Aucune":"Nessuna","Les paroles ne se chargent pas. Rechargez la page.":"Il testo non si carica. Ricarica la pagina.","Les chansons ne se chargent pas. Rechargez la page.":"Le canzoni non si caricano. Ricarica la pagina."};window.TITRES={"jetaime":"Ti amo","amour":"L'amore non ha età","espoir":"C'è ancora tempo per vivere","pardonne":"Perdonami","orangers":"Il profumo degli aranci","priere":"Ascolta la mia preghiera","garde":"Tienimi un posto","lettre":"La lettera","marionnettiste":"Il burattinaio","bal":"Il ballo","mains":"Le mani di mia madre","grandis":"Non crescere troppo in fretta","photo":"La vecchia fotografia","village":"Il paese","lampadaires":"Sotto i lampioni","doucenuit":"Dolce notte","lumiere":"Che ritorni la luce","renait":"La speranza rinasce","dors":"Dormi bambino mio"}</script>
+<script src="/chantez/app.js?v=4"></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+## accueil
+Serge Belmont – Offizielle Website
+Die offizielle Website von Serge Belmont: kostenlose Spiele, musikalische Karten und Lieder zum Mitsingen.
+Spiel, sing mit mir und verschenke eine musikalische Karte an deine Liebsten.
+Offizielle Website
+Willkommen bei mir. Mach es dir bequem, <br />spiel, sing und verschenke eine Karte <br />an deine Liebsten.
+Zu den Spielen
+Spiele
+Lass die Blasen platzen, vertreibe den Nebel und enthülle meine Fotos. 12 Level, eine Sammlung und eine Rangliste.
+Spielen
+Ein echtes französisches Pfeilrätsel, auf Französisch: 30 Rätsel und jeden Tag eine neue Aufgabe.
+Musik
+Sing mit Serge
+Die Texte meiner Lieder leuchten groß im Takt der Musik auf, mit der Übersetzung deiner Wahl.
+Singen
+Musikalische Karten
+Ein paar Worte, ein animiertes Motiv und eines meiner Lieder: Verschenke eine Karte an einen lieben Menschen.
+Karte gestalten
+Meine Lieder hören
+Meine Lieder und alle Links zum Anhören, vereint auf einer Seite.
+Anhören
+Demnächst hier: Videos und Shop.
+Impressum
+Datenschutz
+Sprache
+## chantez
+Sing mit Serge Belmont
+Sing die Lieder von Serge Belmont: Der Text leuchtet groß im Takt der Musik auf, mit der Übersetzung deiner Wahl.
+Der Text leuchtet groß im Takt der Musik auf, mit der Übersetzung deiner Wahl.
+Wähle ein Lied: Der Text leuchtet groß im Takt der Musik auf.
+Startseite
+Alle Lieder
+Mit Serge singen
+Das Video wird von YouTube abgespielt.
+Dieses Lied noch einmal singen
+Übersetzung
+Das Video
+Textgröße
+Kleinerer Text
+Größerer Text
+Der Liedtext
+Zurück zum Lied
+Diese Seite braucht JavaScript, um den Liedtext anzuzeigen.
+## chantez.js
+Sing mit Serge Belmont
+Das Lied auf YouTube hören
+Das Video lässt sich hier nicht laden.
+Weihnachtslieder
+Alle anderen
+Seine Lieder
+Nächstes Lied: {titre}
+Keine
+Der Liedtext lässt sich nicht laden. Bitte lade die Seite neu.
+Die Lieder lassen sich nicht laden. Bitte lade die Seite neu.
+## cartes
+Die Karten von Serge Belmont
+Schreib ein paar Worte, wähle ein Lied von Serge Belmont und schick einem lieben Menschen eine musikalische Karte.
+Eine musikalische Karte wartet auf dich
+Ein paar Worte und ein Lied von Serge Belmont, nur für dich.
+Verschenke ein Lied an einen lieben Menschen
+Eine animierte Karte, deine Worte, ein Lied. Kostenlos und ohne Anmeldung.
+Vorschau deiner Karte
+Das Lied
+Das Motiv
+Deine Worte
+Für
+Name der Person
+Von
+Dein Name
+Brauchst du eine Idee? Tippe auf ein Thema und ändere dann den Text.
+Deine Nachricht
+Meinen Text zurückholen
+Karte fertigstellen
+Deine Nachricht steht im Link selbst: Wir speichern sie nicht. Jeder, der den Link hat, kann sie lesen.
+Serge auf YouTube hören
+Tippe auf den Umschlag, um ihn zu öffnen
+Das Lied wird von YouTube abgespielt.
+Deine Karte
+Selbst eine Karte senden
+Serge Belmont abonnieren
+Diese Karte lässt sich nicht öffnen
+Der Link ist wahrscheinlich unvollständig. Bitte die Person, ihn dir noch einmal vollständig zu schicken.
+Deine Karte ist fertig
+Wähle, wie du sie senden möchtest.
+Messenger, SMS und mehr
+E-Mail
+Link kopieren
+Karte ansehen
+Ändern
+## cartes.js
+Um das Wichtigste zu sagen
+Für alle, die sich lieben
+Um Hoffnung zu schenken
+Das große Weihnachtslied
+Für Winterabende
+Um sich wiederzufinden und zu verzeihen
+Ein Weihnachtswiegenlied
+Rosen
+Sternennacht
+Paris feiert
+Dorf im Schnee
+Leuchtender Baum
+Am Kamin
+Frohe Weihnachten
+Möge dir diese Weihnachtsnacht Frieden, Wärme und viel Liebe bringen.¶Frohe Weihnachten!
+Ich liebe dich
+Ich sage es dir nicht oft genug, also tut es dieses Lied für mich.¶Ich liebe dich.
+Frohes neues Jahr
+Möge dir das neue Jahr Gesundheit, Freude und schöne gemeinsame Momente bringen.¶Frohes neues Jahr!
+Du fehlst mir
+Die Entfernung ändert nichts: Ich denke jeden Tag an dich.¶Du fehlst mir.
+Nur Mut
+Auch nach schweren Tagen gibt es noch Schönes zu erleben.¶Ich bin da, bei dir.
+Danke
+Danke, dass es dich gibt, für dein Lächeln und für alles, was du tust, ohne es selbst zu merken.
+Für {nom}
+Für dich
+Deine Nachricht erscheint hier.
+Schreib ein paar Worte, bevor du die Karte fertigstellst.
+{nom}, eine musikalische Karte für dich 💌
+Eine musikalische Karte für dich 💌
+Eine musikalische Karte
+Link kopieren
+Link kopiert
+Kopiere diesen Link:
+{titre}, Lied von Serge Belmont
+„{titre}“, auch auf YouTube

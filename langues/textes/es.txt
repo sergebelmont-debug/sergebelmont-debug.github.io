@@ -1,0 +1,127 @@
+## accueil
+Serge Belmont – Sitio oficial
+El sitio oficial de Serge Belmont: sus juegos gratuitos, sus tarjetas musicales y sus canciones para cantar con él.
+Juega, canta conmigo y regala una tarjeta musical a quien más quieres.
+Sitio oficial
+Te doy la bienvenida a mi casa. Siéntete como en casa, <br />juega, canta y regala una tarjeta <br />a quienes más quieres.
+Ver los juegos
+Los juegos
+Revienta las burbujas, disipa la niebla y descubre mis fotografías. 12 niveles, una colección y una clasificación.
+Jugar
+Un auténtico juego francés de autodefinidos, en francés: 30 cuadrículas y un reto cada día.
+La música
+Canta con Serge
+La letra de mis canciones se ilumina en grande al ritmo de la música, con la traducción que elijas.
+Cantar
+Tarjetas musicales
+Unas palabras, un decorado animado y una de mis canciones: regala una tarjeta a alguien a quien quieres.
+Crear una tarjeta
+Escuchar mis canciones
+Mis canciones y mis enlaces para escucharlas, reunidos en una sola página.
+Escuchar
+Próximamente: vídeos y tienda.
+Aviso legal
+Privacidad
+Idioma
+## chantez
+Canta con Serge Belmont
+Canta las canciones de Serge Belmont: la letra se ilumina en grande al ritmo de la música, con la traducción que elijas.
+La letra se ilumina en grande al ritmo de la música, con la traducción que elijas.
+Elige una canción: la letra se ilumina en grande al ritmo de la música.
+Inicio
+Las canciones
+Cantar con Serge
+El vídeo se reproduce con YouTube.
+Cantar esta otra vez
+Traducción
+El vídeo
+Tamaño de la letra
+Letra más pequeña
+Letra más grande
+La letra
+Volver a la canción
+Esta página necesita JavaScript para mostrar la letra.
+## chantez.js
+Canta con Serge Belmont
+Escuchar la canción en YouTube
+El vídeo no se carga aquí.
+Canciones de Navidad
+Todas las demás
+Sus canciones
+Siguiente canción: {titre}
+Ninguna
+La letra no se carga. Vuelve a cargar la página.
+Las canciones no se cargan. Vuelve a cargar la página.
+## cartes
+Las tarjetas de Serge Belmont
+Escribe unas palabras, elige una canción de Serge Belmont y envía una tarjeta musical a alguien a quien quieres.
+Te espera una tarjeta musical
+Unas palabras y una canción de Serge Belmont, solo para ti.
+Regala una canción a alguien a quien quieres
+Una tarjeta animada, tus palabras, una canción. Es gratis y sin registro.
+Vista previa de tu tarjeta
+La canción
+El decorado
+Tus palabras
+Para
+Su nombre
+De parte de
+Tu nombre
+¿Necesitas una idea? Toca un tema y luego cambia el texto.
+Tu mensaje
+Recuperar mi texto
+Preparar mi tarjeta
+Tu mensaje está escrito en el propio enlace: no lo guardamos. Cualquiera que tenga el enlace puede leerlo.
+Escuchar a Serge en YouTube
+Toca el sobre para abrirlo
+La canción se reproducirá con YouTube.
+Tu tarjeta
+Enviar yo también una tarjeta
+Suscribirse a Serge Belmont
+Esta tarjeta no se abre
+Seguramente el enlace está incompleto. Pide a la persona que te lo vuelva a enviar entero.
+Tu tarjeta está lista
+Elige cómo enviarla.
+Messenger, SMS y otros
+Correo electrónico
+Copiar el enlace
+Ver la tarjeta
+Modificar
+## cartes.js
+Para decir lo esencial
+Para quienes se aman
+Para dar esperanza
+El gran canto de Navidad
+Para las noches de invierno
+Para reencontrarse y perdonar
+Una nana de Navidad
+Las rosas
+La noche estrellada
+París en fiesta
+El pueblo nevado
+El árbol iluminado
+Junto al fuego
+Feliz Navidad
+Que esta noche de Navidad te traiga paz, calor y mucho amor.¶¡Feliz Navidad!
+Te quiero
+No te lo digo lo suficiente, así que esta canción lo hace por mí.¶Te quiero.
+Feliz Año Nuevo
+Que este nuevo año te traiga salud, alegría y bonitos momentos juntos.¶¡Feliz Año Nuevo!
+Te echo de menos
+La distancia no cambia nada: pienso en ti todos los días.¶Te echo de menos.
+Ánimo
+Incluso después de los días difíciles, quedan cosas hermosas por vivir.¶Estoy aquí, contigo.
+Gracias
+Gracias por estar ahí, por tus sonrisas y por todo lo que haces sin darte cuenta.
+Para {nom}
+Para ti
+Tu mensaje aparecerá aquí.
+Escribe unas palabras antes de preparar la tarjeta.
+{nom}, una tarjeta musical para ti 💌
+Una tarjeta musical para ti 💌
+Una tarjeta musical
+Copiar el enlace
+Enlace copiado
+Copia este enlace:
+{titre}, canción de Serge Belmont
+«{titre}», también en YouTube

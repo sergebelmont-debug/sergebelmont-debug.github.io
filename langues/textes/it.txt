@@ -1,0 +1,127 @@
+## accueil
+Serge Belmont – Sito ufficiale
+Il sito ufficiale di Serge Belmont: i suoi giochi gratuiti, i suoi biglietti musicali e le sue canzoni da cantare con lui.
+Gioca, canta con me e regala un biglietto musicale a chi ami.
+Sito ufficiale
+Ti do il benvenuto a casa mia. Fai come a casa tua, <br />gioca, canta e regala un biglietto <br />a chi ami.
+Vedi i giochi
+I giochi
+Fai scoppiare le bolle, dissolvi la nebbia e svela le mie fotografie. 12 livelli, una collezione e una classifica.
+Gioca
+Un vero gioco francese di parole crociate a frecce, in francese: 30 schemi e una sfida ogni giorno.
+La musica
+Canta con Serge
+Le parole delle mie canzoni si illuminano in grande a tempo di musica, con la traduzione che preferisci.
+Canta
+Biglietti musicali
+Qualche parola, uno sfondo animato e una delle mie canzoni: regala un biglietto a una persona che ami.
+Crea un biglietto
+Ascolta le mie canzoni
+Le mie canzoni e i link per ascoltarle, riuniti in una sola pagina.
+Ascolta
+Prossimamente: video e negozio.
+Note legali
+Privacy
+Lingua
+## chantez
+Canta con Serge Belmont
+Canta le canzoni di Serge Belmont: le parole si illuminano in grande a tempo di musica, con la traduzione che preferisci.
+Le parole si illuminano in grande a tempo di musica, con la traduzione che preferisci.
+Scegli una canzone: le parole si illuminano in grande a tempo di musica.
+Home
+Le canzoni
+Canta con Serge
+Il video è riprodotto da YouTube.
+Canta di nuovo questa
+Traduzione
+Il video
+Dimensione del testo
+Testo più piccolo
+Testo più grande
+Il testo
+Torna alla canzone
+Questa pagina ha bisogno di JavaScript per far scorrere il testo.
+## chantez.js
+Canta con Serge Belmont
+Ascolta la canzone su YouTube
+Il video non si carica qui.
+Canzoni di Natale
+Tutte le altre
+Le sue canzoni
+Prossima canzone: {titre}
+Nessuna
+Il testo non si carica. Ricarica la pagina.
+Le canzoni non si caricano. Ricarica la pagina.
+## cartes
+I biglietti di Serge Belmont
+Scrivi qualche parola, scegli una canzone di Serge Belmont e invia un biglietto musicale a una persona che ami.
+Ti aspetta un biglietto musicale
+Qualche parola e una canzone di Serge Belmont, solo per te.
+Regala una canzone a una persona che ami
+Un biglietto animato, le tue parole, una canzone. È gratis e senza registrazione.
+Anteprima del tuo biglietto
+La canzone
+Lo sfondo
+Le tue parole
+Per
+Il suo nome
+Da parte di
+Il tuo nome
+Ti serve un'idea? Tocca un tema, poi modifica il testo.
+Il tuo messaggio
+Ripristina il mio testo
+Prepara il mio biglietto
+Il tuo messaggio è scritto nel link stesso: noi non lo salviamo. Chiunque abbia il link può leggerlo.
+Ascolta Serge su YouTube
+Tocca la busta per aprirla
+La canzone sarà riprodotta da YouTube.
+Il tuo biglietto
+Invia anche tu un biglietto
+Iscriviti al canale di Serge Belmont
+Questo biglietto non si apre
+Probabilmente il link è incompleto. Chiedi alla persona di rimandartelo per intero.
+Il tuo biglietto è pronto
+Scegli come inviarlo.
+Messenger, SMS e altri
+E-mail
+Copia il link
+Vedi il biglietto
+Modifica
+## cartes.js
+Per dire l'essenziale
+Per chi si ama
+Per dare speranza
+Il grande canto di Natale
+Per le sere d'inverno
+Per ritrovarsi e perdonare
+Una ninna nanna di Natale
+Le rose
+La notte stellata
+Parigi in festa
+Il paese sotto la neve
+L'albero illuminato
+Accanto al fuoco
+Buon Natale
+Che questa notte di Natale ti porti pace, calore e tanto amore.¶Buon Natale!
+Ti amo
+Non te lo dico abbastanza spesso, così questa canzone lo fa per me.¶Ti amo.
+Buon anno
+Che questo nuovo anno ti porti salute, gioia e bei momenti insieme.¶Buon anno!
+Mi manchi
+La distanza non cambia nulla: ti penso ogni giorno.¶Mi manchi.
+Coraggio
+Anche dopo i giorni difficili, restano cose belle da vivere.¶Sono qui, con te.
+Grazie
+Grazie per la tua presenza, i tuoi sorrisi e tutto quello che fai senza nemmeno accorgertene.
+Per {nom}
+Per te
+Il tuo messaggio apparirà qui.
+Scrivi qualche parola prima di preparare il biglietto.
+{nom}, un biglietto musicale per te 💌
+Un biglietto musicale per te 💌
+Un biglietto musicale
+Copia il link
+Link copiato
+Copia questo link:
+{titre}, canzone di Serge Belmont
+«{titre}», anche su YouTube

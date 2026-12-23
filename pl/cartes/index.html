@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kartki Serge'a Belmonta</title>
+<meta name="description" content="Napisz kilka słów, wybierz piosenkę Serge'a Belmonta i wyślij muzyczną kartkę komuś, kogo kochasz.">
+<meta property="og:title" content="Czeka na ciebie muzyczna kartka">
+<meta property="og:description" content="Kilka słów i piosenka Serge'a Belmonta, tylko dla ciebie.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Serge Belmont">
+<meta property="og:url" content="https://sergebelmont.com/pl/cartes/">
+<meta property="og:image" content="https://sergebelmont.com/images/partage-cartes.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="pl_PL">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#6b0f2a">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="preload" href="/fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<!--liens--><link rel="canonical" href="https://sergebelmont.com/pl/cartes/"><link rel="alternate" hreflang="fr" href="https://sergebelmont.com/cartes/"><link rel="alternate" hreflang="en" href="https://sergebelmont.com/en/cartes/"><link rel="alternate" hreflang="ru" href="https://sergebelmont.com/ru/cartes/"><link rel="alternate" hreflang="es" href="https://sergebelmont.com/es/cartes/"><link rel="alternate" hreflang="pt" href="https://sergebelmont.com/pt/cartes/"><link rel="alternate" hreflang="pl" href="https://sergebelmont.com/pl/cartes/"><link rel="alternate" hreflang="tr" href="https://sergebelmont.com/tr/cartes/"><link rel="alternate" hreflang="ro" href="https://sergebelmont.com/ro/cartes/"><link rel="alternate" hreflang="de" href="https://sergebelmont.com/de/cartes/"><link rel="alternate" hreflang="it" href="https://sergebelmont.com/it/cartes/"><link rel="alternate" hreflang="nl" href="https://sergebelmont.com/nl/cartes/"><!--/liens-->
+<script src="/langues/langue.js?v=1"></script>
+<link rel="stylesheet" href="/langues/langue.css?v=2">
+<link rel="stylesheet" href="/cartes/style.css?v=3">
+</head>
+<body>
+
+<main id="creer" hidden>
+  <!--langues--><details class="langues"><summary aria-label="Język : Polski"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg><span>Polski</span></summary><nav aria-label="Język"><a href="/cartes/" hreflang="fr" lang="fr">Français</a><a href="/en/cartes/" hreflang="en" lang="en">English</a><a href="/ru/cartes/" hreflang="ru" lang="ru">Русский</a><a href="/es/cartes/" hreflang="es" lang="es">Español</a><a href="/pt/cartes/" hreflang="pt" lang="pt">Português</a><a href="/pl/cartes/" hreflang="pl" lang="pl" aria-current="page">Polski</a><a href="/tr/cartes/" hreflang="tr" lang="tr">Türkçe</a><a href="/ro/cartes/" hreflang="ro" lang="ro">Română</a><a href="/de/cartes/" hreflang="de" lang="de">Deutsch</a><a href="/it/cartes/" hreflang="it" lang="it">Italiano</a><a href="/nl/cartes/" hreflang="nl" lang="nl">Nederlands</a></nav></details><!--/langues-->
+  <header class="tete">
+    <a class="marque" href="/pl/">Serge Belmont</a>
+    <h1>Podaruj piosenkę komuś, kogo kochasz</h1>
+    <p>Animowana kartka, twoje słowa, piosenka. Za darmo i bez rejestracji.</p>
+  </header>
+
+  <section class="apercu" aria-label="Podgląd twojej kartki">
+    <div class="carte" id="apercu"></div>
+  </section>
+
+  <form class="form" id="form" novalidate>
+    <fieldset>
+      <legend>Piosenka</legend>
+      <div class="chansons" id="chansons"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Sceneria</legend>
+      <div class="decors" id="decors"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Twoje słowa</legend>
+      <div class="duo">
+        <label for="pour">Dla<input id="pour" maxlength="40" autocomplete="off" placeholder="Imię tej osoby"></label>
+        <label for="de">Od<input id="de" maxlength="40" autocomplete="off" placeholder="Twoje imię"></label>
+      </div>
+      <p class="aide" id="aide-idees">Potrzebujesz pomysłu? Dotknij tematu, a potem zmień tekst.</p>
+      <div class="idees" id="idees" role="group" aria-labelledby="aide-idees"></div>
+      <label for="mot">Twoja wiadomość<textarea id="mot" rows="5" maxlength="400" aria-describedby="compte erreur"></textarea></label>
+      <div class="sous"><button type="button" class="lien" id="remettre" hidden>Przywróć mój tekst</button><span id="compte"></span></div>
+      <p class="erreur" id="erreur" role="alert"></p>
+    </fieldset>
+    <button class="gros" type="submit">Przygotuj kartkę</button>
+    <p class="note">Twoja wiadomość jest zapisana w samym linku: nie przechowujemy jej. Każdy, kto ma link, może ją przeczytać.</p>
+  </form>
+
+  <footer class="pied">
+    <a href="https://www.youtube.com/@SergeBelmont" target="_blank" rel="noopener">Posłuchaj Serge'a na YouTube</a> · <a href="/pl/">Strona główna</a> · <a href="/confidentialite/#english">Prywatność</a> · <a href="/mentions-legales/">Informacje prawne</a>
+  </footer>
+</main>
+
+<main id="recevoir" hidden>
+  <div class="fond" id="fond"></div>
+  <button class="enveloppe" id="enveloppe">
+    <span class="env-corps">
+      <span class="env-rabat"></span>
+      <span class="timbre"><img src="/cartes/images/timbre.jpg" alt=""></span>
+      <span class="env-nom" id="env-nom"></span>
+    </span>
+    <span class="env-aide">Dotknij koperty, aby ją otworzyć</span>
+    <span class="env-yt">Piosenkę odtworzy YouTube.</span>
+  </button>
+  <article class="ouverte" id="ouverte" hidden tabindex="-1" aria-label="Twoja kartka">
+    <div class="papier" id="papier"></div>
+    <div class="lecteur"><div id="video"></div><a id="surYT" target="_blank" rel="noopener"></a></div>
+    <div class="suite">
+      <button class="gros" id="repondre">Też chcę wysłać kartkę</button>
+      <a class="second" href="https://www.youtube.com/@SergeBelmont?sub_confirmation=1" target="_blank" rel="noopener">Subskrybuj kanał Serge Belmont</a>
+    </div>
+  </article>
+</main>
+
+<main id="casse" hidden>
+  <h1>Ta kartka się nie otwiera</h1>
+  <p>Link jest prawdopodobnie niepełny. Poproś tę osobę o ponowne przesłanie całego linku.</p>
+  <button class="gros" id="recommencer">Stwórz kartkę</button>
+</main>
+
+<dialog id="envoi" aria-labelledby="envoi-t">
+  <h2 id="envoi-t">Twoja kartka jest gotowa</h2>
+  <p id="envoi-p">Wybierz, jak ją wysłać.</p>
+  <div class="envois">
+    <a class="gros" id="wa" target="_blank" rel="noopener">WhatsApp</a>
+    <button class="gros clair" id="partager">Messenger, SMS i inne</button>
+    <a class="gros clair" id="mail">E-mail</a>
+    <button class="gros clair" id="copier">Kopiuj link</button>
+  </div>
+  <p id="essai" class="essai" hidden>Version d'essai : ce lien ne s'ouvre que sur cet ordinateur.</p>
+  <div class="bas"><a class="lien" id="voir" target="_blank" rel="noopener">Zobacz kartkę</a><button class="lien" id="fermer">Zmień</button></div>
+</dialog>
+
+<script>window.TEXTES={"Pour dire l'essentiel":"Aby powiedzieć to, co najważniejsze","Pour ceux qui s’aiment":"Dla zakochanych","Pour donner de l'espoir":"Aby dać nadzieję","Le grand chant de Noël":"Wielka kolęda","Pour les soirs d'hiver":"Na zimowe wieczory","Pour se retrouver et pardonner":"Aby się odnaleźć i przebaczyć","Une berceuse de Noël":"Świąteczna kołysanka","Les roses":"Róże","La nuit étoilée":"Gwiaździsta noc","Paris en fête":"Paryż świętuje","Le village sous la neige":"Wioska pod śniegiem","Le sapin illuminé":"Rozświetlona choinka","Au coin du feu":"Przy kominku","Joyeux Noël":"Wesołych Świąt","Que cette nuit de Noël t'apporte la paix, la chaleur et beaucoup d'amour.\nJoyeux Noël !":"Niech ta świąteczna noc przyniesie ci spokój, ciepło i dużo miłości.\nWesołych Świąt!","Je t’aime":"Kocham cię","Je ne te le dis pas assez souvent, alors cette chanson le fait pour moi.\nJe t'aime.":"Nie mówię ci tego dość często, więc ta piosenka zrobi to za mnie.\nKocham cię.","Bonne année":"Szczęśliwego Nowego Roku","Que cette nouvelle année t'apporte la santé, la joie et de beaux moments ensemble.\nBonne année !":"Niech ten nowy rok przyniesie ci zdrowie, radość i piękne wspólne chwile.\nSzczęśliwego Nowego Roku!","Tu me manques":"Tęsknię za tobą","La distance n'y change rien : je pense à toi tous les jours.\nTu me manques.":"Odległość niczego nie zmienia: myślę o tobie każdego dnia.\nTęsknię za tobą.","Courage":"Odwagi","Même après les jours difficiles, il reste de belles choses à vivre.\nJe suis là, avec toi.":"Nawet po trudnych dniach czeka nas jeszcze wiele pięknych chwil.\nJestem tu, przy tobie.","Merci":"Dziękuję","Merci pour ta présence, tes sourires et tout ce que tu fais sans même t'en rendre compte.":"Dziękuję, że jesteś, za twój uśmiech i za wszystko, co robisz, nawet o tym nie wiedząc.","Pour {nom}":"Dla: {nom}","Pour toi":"Dla ciebie","Votre message apparaîtra ici.":"Tu pojawi się twoja wiadomość.","Écrivez quelques mots avant de préparer la carte.":"Napisz kilka słów, zanim przygotujesz kartkę.","{nom}, une carte en musique 💌":"{nom}, muzyczna kartka dla ciebie 💌","Une carte en musique 💌":"Muzyczna kartka dla ciebie 💌","Une carte en musique":"Muzyczna kartka","Copier le lien":"Kopiuj link","Lien copié":"Link skopiowany","Copiez ce lien :":"Skopiuj ten link:","{titre}, chanson de Serge Belmont":"{titre}, piosenka Serge'a Belmonta","« {titre} », à écouter aussi sur YouTube":"„{titre}” także na YouTube"};window.TITRES={"jetaime":"Kocham cię","amour":"Miłość nie ma wieku","espoir":"Jeszcze jest czas, by żyć","pardonne":"Wybacz mi","orangers":"Zapach drzew pomarańczowych","priere":"Wysłuchaj mojej modlitwy","garde":"Zachowaj dla mnie miejsce","lettre":"List","marionnettiste":"Lalkarz","bal":"Bal","mains":"Dłonie mojej matki","grandis":"Nie dorastaj zbyt szybko","photo":"Stara fotografia","village":"Wioska","lampadaires":"Pod latarniami","doucenuit":"Cicha noc","lumiere":"Niech powróci światło","renait":"Nadzieja odradza się","dors":"Śpij moje dziecko"}</script>
+<script src="/cartes/decors.js?v=2"></script>
+<script src="/cartes/compteur.js?v=3"></script>
+<script src="/cartes/app.js?v=3"></script>
+</body>
+</html>

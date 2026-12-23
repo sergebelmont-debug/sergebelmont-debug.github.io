@@ -1,0 +1,127 @@
+## accueil
+Serge Belmont – Officiële website
+De officiële website van Serge Belmont: gratis spellen, muzikale kaarten en liedjes om met hem mee te zingen.
+Speel, zing met me mee en stuur een muzikale kaart naar iemand van wie je houdt.
+Officiële website
+Welkom bij mij thuis. Maak het je gemakkelijk, <br />speel, zing en stuur een kaart <br />naar wie je liefhebt.
+Bekijk de spellen
+Spellen
+Laat de bellen knappen, verdrijf de mist en onthul mijn foto's. 12 levels, een verzameling en een ranglijst.
+Spelen
+Een echte Franse pijlwoordpuzzel, in het Frans: 30 puzzels en elke dag een uitdaging.
+Muziek
+Zing met Serge
+De teksten van mijn liedjes lichten groot op met de muziek mee, met de vertaling die jij kiest.
+Zingen
+Muzikale kaarten
+Een paar woorden, een bewegend decor en een van mijn liedjes: stuur een kaart naar iemand van wie je houdt.
+Maak een kaart
+Luister naar mijn liedjes
+Mijn liedjes en alle luisterlinks, samen op één pagina.
+Luisteren
+Binnenkort hier: video's en winkel.
+Juridische informatie
+Privacy
+Taal
+## chantez
+Zing met Serge Belmont
+Zing de liedjes van Serge Belmont: de tekst licht groot op met de muziek mee, met de vertaling die jij kiest.
+De tekst licht groot op met de muziek mee, met de vertaling die jij kiest.
+Kies een liedje: de tekst licht groot op met de muziek mee.
+Startpagina
+Alle liedjes
+Zingen met Serge
+De video wordt afgespeeld door YouTube.
+Dit liedje nog eens zingen
+Vertaling
+De video
+Tekstgrootte
+Kleinere tekst
+Grotere tekst
+De liedtekst
+Terug naar het liedje
+Deze pagina heeft JavaScript nodig om de tekst te tonen.
+## chantez.js
+Zing met Serge Belmont
+Luister naar het liedje op YouTube
+De video laadt hier niet.
+Kerstliedjes
+Alle andere
+Zijn liedjes
+Volgende liedje: {titre}
+Geen
+De tekst laadt niet. Laad de pagina opnieuw.
+De liedjes laden niet. Laad de pagina opnieuw.
+## cartes
+De kaarten van Serge Belmont
+Schrijf een paar woorden, kies een liedje van Serge Belmont en stuur een muzikale kaart naar iemand van wie je houdt.
+Er wacht een muzikale kaart op je
+Een paar woorden en een liedje van Serge Belmont, speciaal voor jou.
+Stuur een liedje naar iemand van wie je houdt
+Een bewegende kaart, jouw woorden, een liedje. Gratis en zonder registratie.
+Voorbeeld van je kaart
+Het liedje
+Het decor
+Jouw woorden
+Voor
+Naam van de ander
+Van
+Jouw naam
+Een idee nodig? Tik op een thema en pas daarna de tekst aan.
+Je bericht
+Mijn tekst terugzetten
+Mijn kaart klaarmaken
+Je bericht staat in de link zelf: wij bewaren het niet. Iedereen die de link heeft, kan het lezen.
+Luister naar Serge op YouTube
+Tik op de envelop om hem te openen
+Het liedje wordt afgespeeld door YouTube.
+Je kaart
+Zelf ook een kaart sturen
+Abonneer je op Serge Belmont
+Deze kaart gaat niet open
+De link is waarschijnlijk niet volledig. Vraag de ander om hem nog eens helemaal te sturen.
+Je kaart is klaar
+Kies hoe je hem wilt sturen.
+Messenger, sms en meer
+E-mail
+Link kopiëren
+Kaart bekijken
+Aanpassen
+## cartes.js
+Om het belangrijkste te zeggen
+Voor wie van elkaar houdt
+Om hoop te geven
+Het grote kerstlied
+Voor winteravonden
+Om elkaar terug te vinden en te vergeven
+Een kerstwiegenlied
+Rozen
+Sterrennacht
+Parijs viert feest
+Dorp in de sneeuw
+Verlichte kerstboom
+Bij de haard
+Vrolijk kerstfeest
+Moge deze kerstnacht je vrede, warmte en heel veel liefde brengen.¶Vrolijk kerstfeest!
+Ik hou van je
+Ik zeg het je niet vaak genoeg, dus dit liedje doet het voor mij.¶Ik hou van je.
+Gelukkig nieuwjaar
+Moge dit nieuwe jaar je gezondheid, vreugde en mooie momenten samen brengen.¶Gelukkig nieuwjaar!
+Ik mis je
+De afstand verandert niets: ik denk elke dag aan je.¶Ik mis je.
+Hou vol
+Zelfs na moeilijke dagen valt er nog veel moois te beleven.¶Ik ben er voor je.
+Dank je wel
+Dank je dat je er bent, voor je glimlach en voor alles wat je doet zonder het zelf te merken.
+Voor {nom}
+Voor jou
+Je bericht verschijnt hier.
+Schrijf een paar woorden voordat je de kaart klaarmaakt.
+{nom}, een muzikale kaart voor jou 💌
+Een muzikale kaart voor jou 💌
+Een muzikale kaart
+Link kopiëren
+Link gekopieerd
+Kopieer deze link:
+{titre}, een lied van Serge Belmont
+‘{titre}’, ook op YouTube

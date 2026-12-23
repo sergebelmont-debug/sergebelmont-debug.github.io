@@ -1,0 +1,127 @@
+## accueil
+Serge Belmont – Site oficial
+Site-ul oficial al lui Serge Belmont: jocurile lui gratuite, felicitările muzicale și cântecele de cântat împreună cu el.
+Jucați-vă, cântați cu mine și dăruiți o felicitare muzicală celor dragi.
+Site oficial
+Bine ați venit la mine acasă. Simțiți-vă bine, <br />jucați-vă, cântați și dăruiți o felicitare <br />celor pe care îi iubiți.
+Vedeți jocurile
+Jocuri
+Spargeți bulele, risipiți ceața și descoperiți fotografiile mele. 12 niveluri, o colecție și un clasament.
+Jucați
+Un adevărat joc francez de integrame, în limba franceză: 30 de grile și o provocare în fiecare zi.
+Muzica
+Cântați cu Serge
+Versurile cântecelor mele se luminează cu litere mari, în ritmul muzicii, cu traducerea aleasă de dumneavoastră.
+Cântați
+Felicitări muzicale
+Câteva cuvinte, un decor animat și unul dintre cântecele mele: dăruiți o felicitare cuiva drag.
+Creați o felicitare
+Ascultați cântecele mele
+Cântecele mele și linkurile de ascultare, reunite pe o singură pagină.
+Ascultați
+În curând aici: videoclipuri și magazin.
+Mențiuni legale
+Confidențialitate
+Limbă
+## chantez
+Cântați cu Serge Belmont
+Cântați cântecele lui Serge Belmont: versurile se luminează cu litere mari, în ritmul muzicii, cu traducerea aleasă de dumneavoastră.
+Versurile se luminează cu litere mari, în ritmul muzicii, cu traducerea aleasă de dumneavoastră.
+Alegeți un cântec: versurile se luminează cu litere mari, în ritmul muzicii.
+Acasă
+Cântecele
+Cântați cu Serge
+Videoclipul este redat de YouTube.
+Cântați-l din nou
+Traducere
+Videoclipul
+Mărimea versurilor
+Versuri mai mici
+Versuri mai mari
+Versurile
+Înapoi la cântec
+Această pagină are nevoie de JavaScript pentru a afișa versurile.
+## chantez.js
+Cântați cu Serge Belmont
+Ascultați cântecul pe YouTube
+Videoclipul nu se încarcă aici.
+Cântece de Crăciun
+Toate celelalte
+Cântecele lui
+Cântecul următor: {titre}
+Niciuna
+Versurile nu se încarcă. Reîncărcați pagina.
+Cântecele nu se încarcă. Reîncărcați pagina.
+## cartes
+Felicitările lui Serge Belmont
+Scrieți câteva cuvinte, alegeți un cântec de Serge Belmont și trimiteți o felicitare muzicală cuiva drag.
+Vă așteaptă o felicitare muzicală
+Câteva cuvinte și un cântec de Serge Belmont, doar pentru dumneavoastră.
+Dăruiți un cântec cuiva drag
+O felicitare animată, cuvintele dumneavoastră, un cântec. Gratuit și fără înregistrare.
+Previzualizarea felicitării
+Cântecul
+Decorul
+Cuvintele dumneavoastră
+Pentru
+Prenumele persoanei
+Din partea
+Prenumele dumneavoastră
+Aveți nevoie de o idee? Atingeți o temă, apoi modificați textul.
+Mesajul dumneavoastră
+Înapoi la textul meu
+Pregătește felicitarea
+Mesajul este scris chiar în link: noi nu îl păstrăm. Oricine are linkul îl poate citi.
+Ascultați-l pe Serge pe YouTube
+Atingeți plicul pentru a-l deschide
+Cântecul va fi redat de YouTube.
+Felicitarea dumneavoastră
+Trimit și eu o felicitare
+Abonați-vă la Serge Belmont
+Această felicitare nu se deschide
+Probabil că linkul este incomplet. Rugați persoana să vi-l trimită din nou, întreg.
+Felicitarea este gata
+Alegeți cum o trimiteți.
+Messenger, SMS și altele
+E-mail
+Copiază linkul
+Vezi felicitarea
+Modifică
+## cartes.js
+Pentru a spune esențialul
+Pentru cei care se iubesc
+Pentru a dărui speranță
+Marele cântec de Crăciun
+Pentru serile de iarnă
+Pentru regăsire și iertare
+Un cântec de leagăn de Crăciun
+Trandafirii
+Noaptea înstelată
+Paris în sărbătoare
+Satul sub zăpadă
+Bradul luminat
+La gura sobei
+Crăciun fericit
+Fie ca această noapte de Crăciun să-ți aducă pace, căldură și multă iubire.¶Crăciun fericit!
+Te iubesc
+Nu ți-o spun destul de des, așa că acest cântec o face pentru mine.¶Te iubesc.
+La mulți ani
+Fie ca noul an să-ți aducă sănătate, bucurie și clipe frumoase împreună.¶La mulți ani!
+Mi-e dor de tine
+Distanța nu schimbă nimic: mă gândesc la tine în fiecare zi.¶Mi-e dor de tine.
+Curaj
+Chiar și după zilele grele, mai sunt lucruri frumoase de trăit.¶Sunt aici, alături de tine.
+Mulțumesc
+Îți mulțumesc că exiști, pentru zâmbetele tale și pentru tot ce faci fără să-ți dai seama.
+Pentru {nom}
+Pentru tine
+Mesajul va apărea aici.
+Scrieți câteva cuvinte înainte de a pregăti felicitarea.
+{nom}, o felicitare muzicală pentru tine 💌
+O felicitare muzicală pentru tine 💌
+O felicitare muzicală
+Copiază linkul
+Link copiat
+Copiați acest link:
+{titre}, cântec de Serge Belmont
+„{titre}”, și pe YouTube

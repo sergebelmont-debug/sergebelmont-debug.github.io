@@ -1,0 +1,127 @@
+## accueil
+Serge Belmont – Official website
+The official website of Serge Belmont: free games, musical cards and songs to sing along with him.
+Play, sing with me and send a musical card to someone you love.
+Official website
+Welcome to my home. Make yourself comfortable, <br />play, sing, and send a card <br />to those you love.
+See the games
+Games
+Pop the bubbles, clear the mist and reveal my photographs. 12 levels, a collection and a leaderboard.
+Play
+A true French arrow-word puzzle, in French: 30 grids and a new challenge every day.
+Music
+Sing with Serge
+The lyrics of my songs light up in large letters as the music plays, with the translation of your choice.
+Sing
+Musical cards
+A few words, an animated scene and one of my songs: send a card to someone you love.
+Create a card
+Listen to my songs
+My songs and all my listening links, together on one page.
+Listen
+Coming soon: videos and shop.
+Legal notice
+Privacy
+Language
+## chantez
+Sing with Serge Belmont
+Sing the songs of Serge Belmont: the lyrics light up in large letters as the music plays, with the translation of your choice.
+The lyrics light up in large letters as the music plays, with the translation of your choice.
+Choose a song: the lyrics light up in large letters as the music plays.
+Home
+All songs
+Sing with Serge
+The video is played by YouTube.
+Sing this one again
+Translation
+The video
+Lyrics size
+Smaller lyrics
+Larger lyrics
+The lyrics
+Back to the song
+This page needs JavaScript to scroll the lyrics.
+## chantez.js
+Sing with Serge Belmont
+Listen to the song on YouTube
+The video won't load here.
+Christmas songs
+All the others
+His songs
+Next song: {titre}
+None
+The lyrics won't load. Please reload the page.
+The songs won't load. Please reload the page.
+## cartes
+Musical cards by Serge Belmont
+Write a few words, choose a song by Serge Belmont and send a musical card to someone you love.
+A musical card is waiting for you
+A few words and a song by Serge Belmont, just for you.
+Send a song to someone you love
+An animated card, your words, a song. Free, no sign-up needed.
+Preview of your card
+The song
+The scene
+Your words
+To
+Their first name
+From
+Your first name
+Need an idea? Tap a theme, then edit the text.
+Your message
+Restore my text
+Prepare my card
+Your message is written in the link itself: we do not store it. Anyone who has the link can read it.
+Listen to Serge on YouTube
+Tap the envelope to open it
+The song will be played by YouTube.
+Your card
+Send a card of my own
+Subscribe to Serge Belmont
+This card won't open
+The link is probably incomplete. Ask the person to send you the whole link again.
+Your card is ready
+Choose how to send it.
+Messenger, SMS and more
+Email
+Copy the link
+View the card
+Edit
+## cartes.js
+To say what matters most
+For those in love
+To give hope
+The great Christmas carol
+For winter evenings
+To come together and forgive
+A Christmas lullaby
+Roses
+Starry night
+Paris celebrates
+Snowy village
+Christmas tree lights
+By the fireside
+Merry Christmas
+May this Christmas night bring you peace, warmth and so much love.¶Merry Christmas!
+I love you
+I don't say it often enough, so this song will say it for me.¶I love you.
+Happy New Year
+May this new year bring you health, joy and beautiful moments together.¶Happy New Year!
+I miss you
+Distance changes nothing: I think of you every day.¶I miss you.
+Stay strong
+Even after the hardest days, there are still beautiful things ahead.¶I'm here, with you.
+Thank you
+Thank you for being there, for your smiles and for everything you do without even realising it.
+For {nom}
+For you
+Your message will appear here.
+Write a few words before preparing the card.
+{nom}, a musical card for you 💌
+A musical card for you 💌
+A musical card
+Copy the link
+Link copied
+Copy this link:
+{titre}, a song by Serge Belmont
+“{titre}”, also on YouTube

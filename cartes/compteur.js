@@ -4,7 +4,9 @@ const provenance = () => {
   const p = new URLSearchParams(location.search).get('src');
   if (p) return p.toLowerCase().slice(0, 30);
   let h = '';
-  try { h = new URL(document.referrer).hostname; } catch { return 'direct'; }
+  // langue.js garde l'origine de la visite quand il passe à la langue de la personne.
+  let ref = document.referrer; try { ref = sessionStorage.getItem('arrivee') || ref; sessionStorage.removeItem('arrivee'); } catch { }
+  try { h = new URL(ref).hostname; } catch { return 'direct'; }
   const connus = [[/(^|\.)(facebook|messenger|fb)\.com$/, 'facebook'], [/(^|\.)instagram\.com$/, 'instagram'], [/(^|\.)tiktok\.com$/, 'tiktok'],
     [/(^|\.)(youtube\.com|youtu\.be)$/, 'youtube'], [/(^|\.)google\.[a-z.]+$/, 'google'], [/(^|\.)whatsapp\.com$/, 'whatsapp'],
     [/(^|\.)submithub\.com$/, 'submithub'], [/(^|\.)spotify\.com$/, 'spotify'], [/(^|\.)((twitter|x)\.com|t\.co)$/, 'x'], [/(^|\.)sergebelmont\.com$/, 'site']];

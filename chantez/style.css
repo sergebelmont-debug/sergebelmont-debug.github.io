@@ -1,5 +1,10 @@
 @font-face{font-family:"Cormorant Garamond";src:url(/fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2");font-weight:500 700;font-display:swap}
 @font-face{font-family:"Great Vibes";src:url(/fonts/great-vibes-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+/* Lettres du polonais, du roumain, du turc et du russe : chargées seulement si la page en contient. */
+@font-face{font-family:"Great Vibes";src:url(/fonts/great-vibes-latin-ext-400-normal.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Cormorant Garamond";src:url(/fonts/cormorant-garamond-latin-ext-600-normal.woff2) format("woff2");font-weight:500 700;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Great Vibes";src:url(/fonts/great-vibes-cyrillic-400-normal.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Cormorant Garamond";src:url(/fonts/cormorant-garamond-cyrillic-600-normal.woff2) format("woff2");font-weight:500 700;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 :root{color-scheme:dark;--nuit:#26060f;--vin:#4d0c20;--or:#ffd27a;--clair:#fff6ee;--doux:#d9b3bb;--t:30px;
 --titre:"Cormorant Garamond","Palatino Linotype",Georgia,serif;--texte:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 *{box-sizing:border-box;min-width:0}
@@ -51,6 +56,11 @@ select{height:46px;max-width:190px;border:2px solid #a8606f;border-radius:10px;b
 #revenir{position:absolute;bottom:max(18px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:3;border:0;border-radius:99px;background:var(--or);color:#35101b;font-weight:700;padding:13px 24px;white-space:nowrap;box-shadow:0 8px 24px #000a}
 
 @media(min-width:900px){
+/* Lettres du polonais, du roumain, du turc et du russe : chargées seulement si la page en contient. */
+@font-face{font-family:"Great Vibes";src:url(/fonts/great-vibes-latin-ext-400-normal.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Cormorant Garamond";src:url(/fonts/cormorant-garamond-latin-ext-600-normal.woff2) format("woff2");font-weight:500 700;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Great Vibes";src:url(/fonts/great-vibes-cyrillic-400-normal.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Cormorant Garamond";src:url(/fonts/cormorant-garamond-cyrillic-600-normal.woff2) format("woff2");font-weight:500 700;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 :root{--t:42px}
 #scene{grid-template:auto auto 1fr/minmax(0,5fr) minmax(0,6fr);column-gap:36px;padding:0 36px}
 #scene header{grid-area:1/1;padding:26px 0 18px}
@@ -75,6 +85,7 @@ select{height:46px;max-width:190px;border:2px solid #a8606f;border-radius:10px;b
 #liste h2{font:700 30px/1.1 var(--titre);margin:34px 0 14px;color:var(--or)}
 .grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 16px}
 .grille a{color:var(--clair);text-decoration:none;font:700 23px/1.1 var(--titre)}
+.grille small{display:block;margin-top:4px;font:400 16px/1.3 var(--texte);color:var(--doux)}
 .grille img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:8px;margin-bottom:9px;transition:transform .2s}
 .grille a:hover img{transform:scale(1.03)}
 #liste footer{margin-top:44px;font-size:16px;color:var(--doux)}

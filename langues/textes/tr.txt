@@ -1,0 +1,127 @@
+## accueil
+Serge Belmont – Resmî site
+Serge Belmont'un resmî sitesi: ücretsiz oyunları, müzikli kartları ve birlikte söyleyebileceğiniz şarkıları.
+Oynayın, benimle şarkı söyleyin ve sevdiklerinize müzikli bir kart gönderin.
+Resmî site
+Evime hoş geldiniz. Rahatınıza bakın, <br />oynayın, şarkı söyleyin ve sevdiklerinize <br />bir kart gönderin.
+Oyunları gör
+Oyunlar
+Balonları patlatın, sisi dağıtın ve fotoğraflarımı ortaya çıkarın. 12 bölüm, bir koleksiyon ve bir sıralama.
+Oyna
+Gerçek bir Fransız oklu bulmaca oyunu, Fransızca: 30 bulmaca ve her gün yeni bir meydan okuma.
+Müzik
+Serge ile söyleyin
+Şarkılarımın sözleri müzikle birlikte büyük harflerle parlıyor, seçtiğiniz çeviriyle.
+Söyle
+Müzikli kartlar
+Birkaç söz, hareketli bir sahne ve şarkılarımdan biri: sevdiğiniz birine bir kart gönderin.
+Kart oluştur
+Şarkılarımı dinleyin
+Şarkılarım ve dinleme bağlantılarım tek bir sayfada.
+Dinle
+Yakında burada: klipler ve mağaza.
+Yasal bilgiler
+Gizlilik
+Dil
+## chantez
+Serge Belmont ile söyleyin
+Serge Belmont'un şarkılarını söyleyin: sözler müzikle birlikte büyük harflerle parlıyor, seçtiğiniz çeviriyle.
+Sözler müzikle birlikte büyük harflerle parlıyor, seçtiğiniz çeviriyle.
+Bir şarkı seçin: sözler müzikle birlikte büyük harflerle parlıyor.
+Ana sayfa
+Şarkılar
+Serge ile söyle
+Video YouTube tarafından oynatılır.
+Bunu bir daha söyle
+Çeviri
+Video
+Söz boyutu
+Daha küçük sözler
+Daha büyük sözler
+Şarkı sözleri
+Şarkıya dön
+Bu sayfanın sözleri gösterebilmesi için JavaScript gerekir.
+## chantez.js
+Serge Belmont ile söyleyin
+Şarkıyı YouTube'da dinleyin
+Video burada yüklenmiyor.
+Noel şarkıları
+Diğer şarkılar
+Şarkıları
+Sonraki şarkı: {titre}
+Yok
+Sözler yüklenmiyor. Sayfayı yenileyin.
+Şarkılar yüklenmiyor. Sayfayı yenileyin.
+## cartes
+Serge Belmont'un kartları
+Birkaç söz yazın, bir Serge Belmont şarkısı seçin ve sevdiğiniz birine müzikli bir kart gönderin.
+Müzikli bir kart sizi bekliyor
+Birkaç söz ve bir Serge Belmont şarkısı, yalnızca sizin için.
+Sevdiğiniz birine bir şarkı armağan edin
+Hareketli bir kart, sizin sözleriniz, bir şarkı. Ücretsiz ve kayıt gerekmez.
+Kartınızın önizlemesi
+Şarkı
+Sahne
+Sözleriniz
+Kime
+Onun adı
+Kimden
+Sizin adınız
+Bir fikre mi ihtiyacınız var? Bir temaya dokunun, sonra metni değiştirin.
+Mesajınız
+Metnimi geri getir
+Kartımı hazırla
+Mesajınız bağlantının kendisinde yazılıdır: biz kaydetmeyiz. Bağlantıya sahip olan herkes okuyabilir.
+Serge'i YouTube'da dinleyin
+Açmak için zarfa dokunun
+Şarkı YouTube tarafından çalınacak.
+Kartınız
+Ben de bir kart göndereyim
+Serge Belmont'a abone ol
+Bu kart açılmıyor
+Bağlantı büyük olasılıkla eksik. Gönderen kişiden bağlantının tamamını yeniden göndermesini isteyin.
+Kartınız hazır
+Nasıl göndereceğinizi seçin.
+Messenger, SMS ve diğerleri
+E-posta
+Bağlantıyı kopyala
+Kartı gör
+Değiştir
+## cartes.js
+En önemli şeyi söylemek için
+Birbirini sevenler için
+Umut vermek için
+Büyük Noel ilahisi
+Kış akşamları için
+Yeniden kavuşmak ve affetmek için
+Bir Noel ninnisi
+Güller
+Yıldızlı gece
+Paris kutluyor
+Karlı köy
+Işıklı çam ağacı
+Şömine başında
+Mutlu Noeller
+Bu Noel gecesi sana huzur, sıcaklık ve bolca sevgi getirsin.¶Mutlu Noeller!
+Seni seviyorum
+Bunu sana yeterince söylemiyorum, bu yüzden bu şarkı benim yerime söylüyor.¶Seni seviyorum.
+Mutlu yıllar
+Yeni yıl sana sağlık, neşe ve birlikte güzel anlar getirsin.¶Mutlu yıllar!
+Seni özledim
+Mesafe hiçbir şeyi değiştirmiyor: her gün seni düşünüyorum.¶Seni özledim.
+Güçlü ol
+Zor günlerden sonra bile yaşanacak güzel şeyler var.¶Ben buradayım, yanındayım.
+Teşekkürler
+Varlığın, gülümsemelerin ve farkında bile olmadan yaptığın her şey için teşekkür ederim.
+{nom} için
+Senin için
+Mesajınız burada görünecek.
+Kartı hazırlamadan önce birkaç söz yazın.
+{nom}, sana müzikli bir kart 💌
+Sana müzikli bir kart 💌
+Müzikli bir kart
+Bağlantıyı kopyala
+Bağlantı kopyalandı
+Bu bağlantıyı kopyalayın:
+{titre}, bir Serge Belmont şarkısı
+“{titre}”, YouTube'da da dinleyin

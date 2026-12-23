@@ -1,0 +1,127 @@
+## accueil
+Serge Belmont – Oficjalna strona
+Oficjalna strona Serge'a Belmonta: darmowe gry, muzyczne kartki i piosenki do wspólnego śpiewania.
+Zagraj, zaśpiewaj ze mną i podaruj muzyczną kartkę bliskiej osobie.
+Oficjalna strona
+Witaj u mnie. Rozgość się, <br />zagraj, zaśpiewaj i podaruj kartkę <br />tym, których kochasz.
+Zobacz gry
+Gry
+Przebijaj bańki, rozwiej mgłę i odkryj moje fotografie. 12 poziomów, kolekcja i ranking.
+Graj
+Prawdziwa francuska krzyżówka ze strzałkami, po francusku: 30 diagramów i codzienne wyzwanie.
+Muzyka
+Śpiewaj z Serge'em
+Słowa moich piosenek rozświetlają się dużymi literami w rytm muzyki, z wybranym przez ciebie tłumaczeniem.
+Śpiewaj
+Muzyczne kartki
+Kilka słów, animowana sceneria i jedna z moich piosenek: podaruj kartkę komuś, kogo kochasz.
+Stwórz kartkę
+Posłuchaj moich piosenek
+Moje piosenki i linki do słuchania, zebrane na jednej stronie.
+Posłuchaj
+Wkrótce tutaj: teledyski i sklep.
+Informacje prawne
+Prywatność
+Język
+## chantez
+Śpiewaj z Serge'em Belmontem
+Śpiewaj piosenki Serge'a Belmonta: słowa rozświetlają się dużymi literami w rytm muzyki, z wybranym przez ciebie tłumaczeniem.
+Słowa rozświetlają się dużymi literami w rytm muzyki, z wybranym przez ciebie tłumaczeniem.
+Wybierz piosenkę: słowa rozświetlają się dużymi literami w rytm muzyki.
+Strona główna
+Piosenki
+Śpiewaj z Serge'em
+Film odtwarza YouTube.
+Zaśpiewaj ją jeszcze raz
+Tłumaczenie
+Film
+Wielkość tekstu
+Mniejszy tekst
+Większy tekst
+Słowa piosenki
+Wróć do piosenki
+Ta strona potrzebuje JavaScriptu, aby wyświetlać słowa.
+## chantez.js
+Śpiewaj z Serge'em Belmontem
+Posłuchaj piosenki na YouTube
+Film nie wczytuje się tutaj.
+Piosenki świąteczne
+Wszystkie pozostałe
+Jego piosenki
+Następna piosenka: {titre}
+Brak
+Słowa się nie wczytują. Odśwież stronę.
+Piosenki się nie wczytują. Odśwież stronę.
+## cartes
+Kartki Serge'a Belmonta
+Napisz kilka słów, wybierz piosenkę Serge'a Belmonta i wyślij muzyczną kartkę komuś, kogo kochasz.
+Czeka na ciebie muzyczna kartka
+Kilka słów i piosenka Serge'a Belmonta, tylko dla ciebie.
+Podaruj piosenkę komuś, kogo kochasz
+Animowana kartka, twoje słowa, piosenka. Za darmo i bez rejestracji.
+Podgląd twojej kartki
+Piosenka
+Sceneria
+Twoje słowa
+Dla
+Imię tej osoby
+Od
+Twoje imię
+Potrzebujesz pomysłu? Dotknij tematu, a potem zmień tekst.
+Twoja wiadomość
+Przywróć mój tekst
+Przygotuj kartkę
+Twoja wiadomość jest zapisana w samym linku: nie przechowujemy jej. Każdy, kto ma link, może ją przeczytać.
+Posłuchaj Serge'a na YouTube
+Dotknij koperty, aby ją otworzyć
+Piosenkę odtworzy YouTube.
+Twoja kartka
+Też chcę wysłać kartkę
+Subskrybuj kanał Serge Belmont
+Ta kartka się nie otwiera
+Link jest prawdopodobnie niepełny. Poproś tę osobę o ponowne przesłanie całego linku.
+Twoja kartka jest gotowa
+Wybierz, jak ją wysłać.
+Messenger, SMS i inne
+E-mail
+Kopiuj link
+Zobacz kartkę
+Zmień
+## cartes.js
+Aby powiedzieć to, co najważniejsze
+Dla zakochanych
+Aby dać nadzieję
+Wielka kolęda
+Na zimowe wieczory
+Aby się odnaleźć i przebaczyć
+Świąteczna kołysanka
+Róże
+Gwiaździsta noc
+Paryż świętuje
+Wioska pod śniegiem
+Rozświetlona choinka
+Przy kominku
+Wesołych Świąt
+Niech ta świąteczna noc przyniesie ci spokój, ciepło i dużo miłości.¶Wesołych Świąt!
+Kocham cię
+Nie mówię ci tego dość często, więc ta piosenka zrobi to za mnie.¶Kocham cię.
+Szczęśliwego Nowego Roku
+Niech ten nowy rok przyniesie ci zdrowie, radość i piękne wspólne chwile.¶Szczęśliwego Nowego Roku!
+Tęsknię za tobą
+Odległość niczego nie zmienia: myślę o tobie każdego dnia.¶Tęsknię za tobą.
+Odwagi
+Nawet po trudnych dniach czeka nas jeszcze wiele pięknych chwil.¶Jestem tu, przy tobie.
+Dziękuję
+Dziękuję, że jesteś, za twój uśmiech i za wszystko, co robisz, nawet o tym nie wiedząc.
+Dla: {nom}
+Dla ciebie
+Tu pojawi się twoja wiadomość.
+Napisz kilka słów, zanim przygotujesz kartkę.
+{nom}, muzyczna kartka dla ciebie 💌
+Muzyczna kartka dla ciebie 💌
+Muzyczna kartka
+Kopiuj link
+Link skopiowany
+Skopiuj ten link:
+{titre}, piosenka Serge'a Belmonta
+„{titre}” także na YouTube

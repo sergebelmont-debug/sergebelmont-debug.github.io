@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Las tarjetas de Serge Belmont</title>
+<meta name="description" content="Escribe unas palabras, elige una canción de Serge Belmont y envía una tarjeta musical a alguien a quien quieres.">
+<meta property="og:title" content="Te espera una tarjeta musical">
+<meta property="og:description" content="Unas palabras y una canción de Serge Belmont, solo para ti.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Serge Belmont">
+<meta property="og:url" content="https://sergebelmont.com/es/cartes/">
+<meta property="og:image" content="https://sergebelmont.com/images/partage-cartes.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#6b0f2a">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="preload" href="/fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<!--liens--><link rel="canonical" href="https://sergebelmont.com/es/cartes/"><link rel="alternate" hreflang="fr" href="https://sergebelmont.com/cartes/"><link rel="alternate" hreflang="en" href="https://sergebelmont.com/en/cartes/"><link rel="alternate" hreflang="ru" href="https://sergebelmont.com/ru/cartes/"><link rel="alternate" hreflang="es" href="https://sergebelmont.com/es/cartes/"><link rel="alternate" hreflang="pt" href="https://sergebelmont.com/pt/cartes/"><link rel="alternate" hreflang="pl" href="https://sergebelmont.com/pl/cartes/"><link rel="alternate" hreflang="tr" href="https://sergebelmont.com/tr/cartes/"><link rel="alternate" hreflang="ro" href="https://sergebelmont.com/ro/cartes/"><link rel="alternate" hreflang="de" href="https://sergebelmont.com/de/cartes/"><link rel="alternate" hreflang="it" href="https://sergebelmont.com/it/cartes/"><link rel="alternate" hreflang="nl" href="https://sergebelmont.com/nl/cartes/"><!--/liens-->
+<script src="/langues/langue.js?v=1"></script>
+<link rel="stylesheet" href="/langues/langue.css?v=2">
+<link rel="stylesheet" href="/cartes/style.css?v=3">
+</head>
+<body>
+
+<main id="creer" hidden>
+  <!--langues--><details class="langues"><summary aria-label="Idioma : Español"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg><span>Español</span></summary><nav aria-label="Idioma"><a href="/cartes/" hreflang="fr" lang="fr">Français</a><a href="/en/cartes/" hreflang="en" lang="en">English</a><a href="/ru/cartes/" hreflang="ru" lang="ru">Русский</a><a href="/es/cartes/" hreflang="es" lang="es" aria-current="page">Español</a><a href="/pt/cartes/" hreflang="pt" lang="pt">Português</a><a href="/pl/cartes/" hreflang="pl" lang="pl">Polski</a><a href="/tr/cartes/" hreflang="tr" lang="tr">Türkçe</a><a href="/ro/cartes/" hreflang="ro" lang="ro">Română</a><a href="/de/cartes/" hreflang="de" lang="de">Deutsch</a><a href="/it/cartes/" hreflang="it" lang="it">Italiano</a><a href="/nl/cartes/" hreflang="nl" lang="nl">Nederlands</a></nav></details><!--/langues-->
+  <header class="tete">
+    <a class="marque" href="/es/">Serge Belmont</a>
+    <h1>Regala una canción a alguien a quien quieres</h1>
+    <p>Una tarjeta animada, tus palabras, una canción. Es gratis y sin registro.</p>
+  </header>
+
+  <section class="apercu" aria-label="Vista previa de tu tarjeta">
+    <div class="carte" id="apercu"></div>
+  </section>
+
+  <form class="form" id="form" novalidate>
+    <fieldset>
+      <legend>La canción</legend>
+      <div class="chansons" id="chansons"></div>
+    </fieldset>
+    <fieldset>
+      <legend>El decorado</legend>
+      <div class="decors" id="decors"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Tus palabras</legend>
+      <div class="duo">
+        <label for="pour">Para<input id="pour" maxlength="40" autocomplete="off" placeholder="Su nombre"></label>
+        <label for="de">De parte de<input id="de" maxlength="40" autocomplete="off" placeholder="Tu nombre"></label>
+      </div>
+      <p class="aide" id="aide-idees">¿Necesitas una idea? Toca un tema y luego cambia el texto.</p>
+      <div class="idees" id="idees" role="group" aria-labelledby="aide-idees"></div>
+      <label for="mot">Tu mensaje<textarea id="mot" rows="5" maxlength="400" aria-describedby="compte erreur"></textarea></label>
+      <div class="sous"><button type="button" class="lien" id="remettre" hidden>Recuperar mi texto</button><span id="compte"></span></div>
+      <p class="erreur" id="erreur" role="alert"></p>
+    </fieldset>
+    <button class="gros" type="submit">Preparar mi tarjeta</button>
+    <p class="note">Tu mensaje está escrito en el propio enlace: no lo guardamos. Cualquiera que tenga el enlace puede leerlo.</p>
+  </form>
+
+  <footer class="pied">
+    <a href="https://www.youtube.com/@SergeBelmont" target="_blank" rel="noopener">Escuchar a Serge en YouTube</a> · <a href="/es/">Inicio</a> · <a href="/confidentialite/#english">Privacidad</a> · <a href="/mentions-legales/">Aviso legal</a>
+  </footer>
+</main>
+
+<main id="recevoir" hidden>
+  <div class="fond" id="fond"></div>
+  <button class="enveloppe" id="enveloppe">
+    <span class="env-corps">
+      <span class="env-rabat"></span>
+      <span class="timbre"><img src="/cartes/images/timbre.jpg" alt=""></span>
+      <span class="env-nom" id="env-nom"></span>
+    </span>
+    <span class="env-aide">Toca el sobre para abrirlo</span>
+    <span class="env-yt">La canción se reproducirá con YouTube.</span>
+  </button>
+  <article class="ouverte" id="ouverte" hidden tabindex="-1" aria-label="Tu tarjeta">
+    <div class="papier" id="papier"></div>
+    <div class="lecteur"><div id="video"></div><a id="surYT" target="_blank" rel="noopener"></a></div>
+    <div class="suite">
+      <button class="gros" id="repondre">Enviar yo también una tarjeta</button>
+      <a class="second" href="https://www.youtube.com/@SergeBelmont?sub_confirmation=1" target="_blank" rel="noopener">Suscribirse a Serge Belmont</a>
+    </div>
+  </article>
+</main>
+
+<main id="casse" hidden>
+  <h1>Esta tarjeta no se abre</h1>
+  <p>Seguramente el enlace está incompleto. Pide a la persona que te lo vuelva a enviar entero.</p>
+  <button class="gros" id="recommencer">Crear una tarjeta</button>
+</main>
+
+<dialog id="envoi" aria-labelledby="envoi-t">
+  <h2 id="envoi-t">Tu tarjeta está lista</h2>
+  <p id="envoi-p">Elige cómo enviarla.</p>
+  <div class="envois">
+    <a class="gros" id="wa" target="_blank" rel="noopener">WhatsApp</a>
+    <button class="gros clair" id="partager">Messenger, SMS y otros</button>
+    <a class="gros clair" id="mail">Correo electrónico</a>
+    <button class="gros clair" id="copier">Copiar el enlace</button>
+  </div>
+  <p id="essai" class="essai" hidden>Version d'essai : ce lien ne s'ouvre que sur cet ordinateur.</p>
+  <div class="bas"><a class="lien" id="voir" target="_blank" rel="noopener">Ver la tarjeta</a><button class="lien" id="fermer">Modificar</button></div>
+</dialog>
+
+<script>window.TEXTES={"Pour dire l'essentiel":"Para decir lo esencial","Pour ceux qui s’aiment":"Para quienes se aman","Pour donner de l'espoir":"Para dar esperanza","Le grand chant de Noël":"El gran canto de Navidad","Pour les soirs d'hiver":"Para las noches de invierno","Pour se retrouver et pardonner":"Para reencontrarse y perdonar","Une berceuse de Noël":"Una nana de Navidad","Les roses":"Las rosas","La nuit étoilée":"La noche estrellada","Paris en fête":"París en fiesta","Le village sous la neige":"El pueblo nevado","Le sapin illuminé":"El árbol iluminado","Au coin du feu":"Junto al fuego","Joyeux Noël":"Feliz Navidad","Que cette nuit de Noël t'apporte la paix, la chaleur et beaucoup d'amour.\nJoyeux Noël !":"Que esta noche de Navidad te traiga paz, calor y mucho amor.\n¡Feliz Navidad!","Je t’aime":"Te quiero","Je ne te le dis pas assez souvent, alors cette chanson le fait pour moi.\nJe t'aime.":"No te lo digo lo suficiente, así que esta canción lo hace por mí.\nTe quiero.","Bonne année":"Feliz Año Nuevo","Que cette nouvelle année t'apporte la santé, la joie et de beaux moments ensemble.\nBonne année !":"Que este nuevo año te traiga salud, alegría y bonitos momentos juntos.\n¡Feliz Año Nuevo!","Tu me manques":"Te echo de menos","La distance n'y change rien : je pense à toi tous les jours.\nTu me manques.":"La distancia no cambia nada: pienso en ti todos los días.\nTe echo de menos.","Courage":"Ánimo","Même après les jours difficiles, il reste de belles choses à vivre.\nJe suis là, avec toi.":"Incluso después de los días difíciles, quedan cosas hermosas por vivir.\nEstoy aquí, contigo.","Merci":"Gracias","Merci pour ta présence, tes sourires et tout ce que tu fais sans même t'en rendre compte.":"Gracias por estar ahí, por tus sonrisas y por todo lo que haces sin darte cuenta.","Pour {nom}":"Para {nom}","Pour toi":"Para ti","Votre message apparaîtra ici.":"Tu mensaje aparecerá aquí.","Écrivez quelques mots avant de préparer la carte.":"Escribe unas palabras antes de preparar la tarjeta.","{nom}, une carte en musique 💌":"{nom}, una tarjeta musical para ti 💌","Une carte en musique 💌":"Una tarjeta musical para ti 💌","Une carte en musique":"Una tarjeta musical","Copier le lien":"Copiar el enlace","Lien copié":"Enlace copiado","Copiez ce lien :":"Copia este enlace:","{titre}, chanson de Serge Belmont":"{titre}, canción de Serge Belmont","« {titre} », à écouter aussi sur YouTube":"«{titre}», también en YouTube"};window.TITRES={"jetaime":"Te quiero","amour":"El amor no tiene edad","espoir":"Todavía hay tiempo para vivir","pardonne":"Perdóname","orangers":"El aroma de los naranjos","priere":"Escucha mi plegaria","garde":"Guárdame un lugar","lettre":"La carta","marionnettiste":"El titiritero","bal":"El baile","mains":"Las manos de mi madre","grandis":"No crezcas tan rápido","photo":"La vieja fotografía","village":"El pueblo","lampadaires":"Bajo las farolas","doucenuit":"Noche de paz","lumiere":"Que vuelva la luz","renait":"La esperanza renace","dors":"Duerme mi niño"}</script>
+<script src="/cartes/decors.js?v=2"></script>
+<script src="/cartes/compteur.js?v=3"></script>
+<script src="/cartes/app.js?v=3"></script>
+</body>
+</html>

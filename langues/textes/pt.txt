@@ -1,0 +1,127 @@
+## accueil
+Serge Belmont – Site oficial
+O site oficial de Serge Belmont: os seus jogos gratuitos, os seus cartões musicais e as suas canções para cantar com ele.
+Jogue, cante comigo e ofereça um cartão musical a quem mais ama.
+Site oficial
+A minha casa é a sua casa. Fique à vontade, <br />jogue, cante e ofereça um cartão <br />a quem mais ama.
+Ver os jogos
+Os jogos
+Rebente as bolhas, dissipe o nevoeiro e revele as minhas fotografias. 12 níveis, uma coleção e uma classificação.
+Jogar
+Um verdadeiro jogo francês de palavras cruzadas com setas, em francês: 30 grelhas e um desafio por dia.
+A música
+Cante com Serge
+As letras das minhas canções iluminam-se em grande ao ritmo da música, com a tradução que escolher.
+Cantar
+Cartões musicais
+Algumas palavras, um cenário animado e uma das minhas canções: ofereça um cartão a alguém que ama.
+Criar um cartão
+Ouvir as minhas canções
+As minhas canções e os links para as ouvir, reunidos numa só página.
+Ouvir
+Em breve: vídeos e loja.
+Aviso legal
+Privacidade
+Idioma
+## chantez
+Cante com Serge Belmont
+Cante as canções de Serge Belmont: a letra ilumina-se em grande ao ritmo da música, com a tradução que escolher.
+A letra ilumina-se em grande ao ritmo da música, com a tradução que escolher.
+Escolha uma canção: a letra ilumina-se em grande ao ritmo da música.
+Início
+As canções
+Cantar com Serge
+O vídeo é reproduzido pelo YouTube.
+Cantar esta outra vez
+Tradução
+O vídeo
+Tamanho da letra
+Letra mais pequena
+Letra maior
+A letra
+Voltar à canção
+Esta página precisa de JavaScript para mostrar a letra.
+## chantez.js
+Cante com Serge Belmont
+Ouvir a canção no YouTube
+O vídeo não carrega aqui.
+Canções de Natal
+Todas as outras
+As suas canções
+Próxima canção: {titre}
+Nenhuma
+A letra não carrega. Recarregue a página.
+As canções não carregam. Recarregue a página.
+## cartes
+Os cartões de Serge Belmont
+Escreva algumas palavras, escolha uma canção de Serge Belmont e envie um cartão musical a alguém que ama.
+Há um cartão musical à sua espera
+Algumas palavras e uma canção de Serge Belmont, só para si.
+Ofereça uma canção a alguém que ama
+Um cartão animado, as suas palavras, uma canção. É grátis e sem registo.
+Pré-visualização do seu cartão
+A canção
+O cenário
+As suas palavras
+Para
+O nome da pessoa
+De
+O seu nome
+Precisa de uma ideia? Toque num tema e depois altere o texto.
+A sua mensagem
+Recuperar o meu texto
+Preparar o meu cartão
+A sua mensagem está escrita no próprio link: não a guardamos. Qualquer pessoa que tenha o link pode lê-la.
+Ouvir Serge no YouTube
+Toque no envelope para o abrir
+A canção será reproduzida pelo YouTube.
+O seu cartão
+Enviar também um cartão
+Subscrever o canal de Serge Belmont
+Este cartão não abre
+O link está provavelmente incompleto. Peça à pessoa que o envie de novo, por inteiro.
+O seu cartão está pronto
+Escolha como o enviar.
+Messenger, SMS e outros
+E-mail
+Copiar o link
+Ver o cartão
+Alterar
+## cartes.js
+Para dizer o essencial
+Para quem se ama
+Para dar esperança
+O grande cântico de Natal
+Para as noites de inverno
+Para se reencontrar e perdoar
+Uma canção de embalar de Natal
+As rosas
+A noite estrelada
+Paris em festa
+A aldeia sob a neve
+A árvore iluminada
+À lareira
+Feliz Natal
+Que esta noite de Natal te traga paz, calor e muito amor.¶Feliz Natal!
+Amo-te
+Não to digo vezes suficientes, por isso esta canção di-lo por mim.¶Amo-te.
+Feliz Ano Novo
+Que este novo ano te traga saúde, alegria e belos momentos juntos.¶Feliz Ano Novo!
+Tenho saudades tuas
+A distância não muda nada: penso em ti todos os dias.¶Tenho saudades tuas.
+Coragem
+Mesmo depois dos dias difíceis, ainda há coisas belas para viver.¶Estou aqui, contigo.
+Gratidão
+A tua presença, os teus sorrisos e tudo o que fazes sem sequer dar por isso são um presente para mim.
+Para {nom}
+Para ti
+A sua mensagem aparecerá aqui.
+Escreva algumas palavras antes de preparar o cartão.
+{nom}, um cartão musical para ti 💌
+Um cartão musical para ti 💌
+Um cartão musical
+Copiar o link
+Link copiado
+Copie este link:
+{titre}, canção de Serge Belmont
+«{titre}», também no YouTube

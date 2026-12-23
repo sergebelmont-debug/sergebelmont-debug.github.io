@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Serge Belmont ile söyleyin</title>
+<meta name="description" content="Serge Belmont'un şarkılarını söyleyin: sözler müzikle birlikte büyük harflerle parlıyor, seçtiğiniz çeviriyle.">
+<meta property="og:title" content="Serge Belmont ile söyleyin">
+<meta property="og:description" content="Sözler müzikle birlikte büyük harflerle parlıyor, seçtiğiniz çeviriyle.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sergebelmont.com/tr/chantez/">
+<meta property="og:image" content="https://sergebelmont.com/images/partage-musique.jpg">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#26060f">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="preload" href="/fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<!--liens--><link rel="canonical" href="https://sergebelmont.com/tr/chantez/"><link rel="alternate" hreflang="fr" href="https://sergebelmont.com/chantez/"><link rel="alternate" hreflang="en" href="https://sergebelmont.com/en/chantez/"><link rel="alternate" hreflang="ru" href="https://sergebelmont.com/ru/chantez/"><link rel="alternate" hreflang="es" href="https://sergebelmont.com/es/chantez/"><link rel="alternate" hreflang="pt" href="https://sergebelmont.com/pt/chantez/"><link rel="alternate" hreflang="pl" href="https://sergebelmont.com/pl/chantez/"><link rel="alternate" hreflang="tr" href="https://sergebelmont.com/tr/chantez/"><link rel="alternate" hreflang="ro" href="https://sergebelmont.com/ro/chantez/"><link rel="alternate" hreflang="de" href="https://sergebelmont.com/de/chantez/"><link rel="alternate" hreflang="it" href="https://sergebelmont.com/it/chantez/"><link rel="alternate" hreflang="nl" href="https://sergebelmont.com/nl/chantez/"><!--/liens-->
+<script src="/langues/langue.js?v=1"></script>
+<link rel="stylesheet" href="/langues/langue.css?v=2">
+<link rel="stylesheet" href="/chantez/style.css?v=4">
+</head>
+<body>
+<main id="liste" hidden>
+  <!--langues--><details class="langues"><summary aria-label="Dil : Türkçe"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg><span>Türkçe</span></summary><nav aria-label="Dil"><a href="/chantez/" hreflang="fr" lang="fr">Français</a><a href="/en/chantez/" hreflang="en" lang="en">English</a><a href="/ru/chantez/" hreflang="ru" lang="ru">Русский</a><a href="/es/chantez/" hreflang="es" lang="es">Español</a><a href="/pt/chantez/" hreflang="pt" lang="pt">Português</a><a href="/pl/chantez/" hreflang="pl" lang="pl">Polski</a><a href="/tr/chantez/" hreflang="tr" lang="tr" aria-current="page">Türkçe</a><a href="/ro/chantez/" hreflang="ro" lang="ro">Română</a><a href="/de/chantez/" hreflang="de" lang="de">Deutsch</a><a href="/it/chantez/" hreflang="it" lang="it">Italiano</a><a href="/nl/chantez/" hreflang="nl" lang="nl">Nederlands</a></nav></details><!--/langues-->
+  <header>
+    <a class="marque" href="/tr/">Serge Belmont</a>
+    <h1>Serge ile söyleyin</h1>
+    <p>Bir şarkı seçin: sözler müzikle birlikte büyük harflerle parlıyor.</p>
+  </header>
+  <div id="groupes"></div>
+  <footer><a href="/tr/">Ana sayfa</a> · <a href="/tr/cartes/">Müzikli kartlar</a> · <a href="/confidentialite/#english">Gizlilik</a> · <a href="/mentions-legales/">Yasal bilgiler</a></footer>
+</main>
+
+<main id="scene" hidden>
+  <header>
+    <a class="retour" href="#" id="retour"><span aria-hidden="true">‹</span> Şarkılar</a>
+    <h1 id="titre"></h1>
+  </header>
+
+  <section class="ecran" aria-label="Video">
+    <div id="video"></div>
+    <button id="lancer">
+      <img id="affiche" alt="">
+      <span class="rond" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+      <b>Serge ile söyle</b>
+      <small>Video YouTube tarafından oynatılır.</small>
+    </button>
+    <div id="fin" hidden>
+      <button class="or" id="suivante"></button>
+      <button class="clair" id="rejouer">Bunu bir daha söyle</button>
+    </div>
+    <p id="souci" role="alert" hidden></p>
+  </section>
+
+  <div class="reglages">
+    <label for="langue">Çeviri
+      <select id="langue"></select>
+    </label>
+    <div class="taille" role="group" aria-label="Söz boyutu">
+      <button id="moins" aria-label="Daha küçük sözler">A</button>
+      <button id="plus" aria-label="Daha büyük sözler">A</button>
+    </div>
+  </div>
+
+  <section class="paroles" id="paroles" aria-label="Şarkı sözleri" tabindex="0">
+    <div id="depart" hidden><span id="barre"></span></div>
+    <ol id="lignes"></ol>
+  </section>
+  <button id="revenir" hidden>Şarkıya dön</button>
+</main>
+<noscript>Bu sayfanın sözleri gösterebilmesi için JavaScript gerekir.</noscript>
+<script>window.TEXTES={"Chantez avec Serge Belmont":"Serge Belmont ile söyleyin","Écouter la chanson sur YouTube":"Şarkıyı YouTube'da dinleyin","La vidéo ne se charge pas ici.":"Video burada yüklenmiyor.","Chansons de Noël":"Noel şarkıları","Toutes les autres":"Diğer şarkılar","Ses chansons":"Şarkıları","Chanson suivante : {titre}":"Sonraki şarkı: {titre}","Aucune":"Yok","Les paroles ne se chargent pas. Rechargez la page.":"Sözler yüklenmiyor. Sayfayı yenileyin.","Les chansons ne se chargent pas. Rechargez la page.":"Şarkılar yüklenmiyor. Sayfayı yenileyin."};window.TITRES={"jetaime":"Seni seviyorum","amour":"Aşkın yaşı yoktur","espoir":"Yaşamak için hâlâ vakit var","pardonne":"Affet beni","orangers":"Portakal ağaçlarının kokusu","priere":"Duamı duy","garde":"Bana bir yer ayır","lettre":"Mektup","marionnettiste":"Kuklacı","bal":"Balo","mains":"Annemin elleri","grandis":"Çok hızlı büyüme","photo":"Eski fotoğraf","village":"Köy","lampadaires":"Sokak lambalarının altında","doucenuit":"Sessiz gece","lumiere":"Işık geri dönsün","renait":"Umut yeniden doğuyor","dors":"Uyu yavrum"}</script>
+<script src="/chantez/app.js?v=4"></script>
+</body>
+</html>

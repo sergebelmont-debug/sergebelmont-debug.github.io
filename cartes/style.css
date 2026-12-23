@@ -1,5 +1,10 @@
 @font-face{font-family:"Cormorant Garamond";src:url(/fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2");font-weight:500 700;font-display:swap}
 @font-face{font-family:"Great Vibes";src:url(/fonts/great-vibes-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+/* Lettres du polonais, du roumain, du turc et du russe : chargées seulement si la page en contient. */
+@font-face{font-family:"Great Vibes";src:url(/fonts/great-vibes-latin-ext-400-normal.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Cormorant Garamond";src:url(/fonts/cormorant-garamond-latin-ext-600-normal.woff2) format("woff2");font-weight:500 700;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Great Vibes";src:url(/fonts/great-vibes-cyrillic-400-normal.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Cormorant Garamond";src:url(/fonts/cormorant-garamond-cyrillic-600-normal.woff2) format("woff2");font-weight:500 700;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 :root{color-scheme:light;--vin:#6b0f2a;--vin2:#8d1a3b;--rose:#f7c9cf;--papier:#fffafa;--encre:#35101b;--or:#ffd27a;
 --main:"Great Vibes","Cormorant Garamond",cursive;--titre:"Cormorant Garamond","Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--texte:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 *{box-sizing:border-box;min-width:0}
@@ -43,6 +48,7 @@ legend{font:700 29px/1.2 var(--titre);padding:0;margin-bottom:12px}
 .choix img{width:72px;height:72px;border-radius:8px;object-fit:cover;flex:none}
 .choix b{display:block;font:700 23px/1.2 var(--titre)}
 .choix small{font-size:16px;color:#6d3a48}
+.choix small.traduit{color:var(--vin2);font-weight:600}
 .decors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .decors .choix>span{flex-direction:column;gap:6px;padding:6px;font-size:16px;text-align:center;line-height:1.2;height:100%}
 .vignette{position:relative;width:100%;aspect-ratio:1;border-radius:8px;overflow:hidden;display:block}
@@ -124,3 +130,7 @@ dialog p{margin:8px 0 16px}
 @keyframes clin{50%{opacity:.3}}
 @keyframes flamme{0%{transform:scale(1,.92) skewX(-2deg)}50%{transform:scale(.95,1.05) skewX(2deg)}100%{transform:scale(1.03,.96) skewX(-1deg)}}
 .env-aide,.env-yt{width:fit-content;max-width:100%;margin-inline:auto;padding:7px 18px;border-radius:22px;background:#1a0509d9;text-shadow:none}
+/* noms longs dans certaines langues */
+.choix>span>span{hyphens:auto;overflow-wrap:break-word}
+@media(max-width:400px){.decors{grid-template-columns:1fr 1fr}}
+@media(min-width:860px){#creer{padding-top:78px}}

@@ -1,5 +1,7 @@
 'use strict';
 {
+  // T('texte français') : la version de la langue de la page, sinon le français lui-même.
+  const T = (s, v = {}) => (window.TEXTES?.[s] ?? s).replace(/\{(\w+)\}/g, (m, k) => v[k] ?? m), LANGUE = document.documentElement.lang;
   const NOMS = { ar: 'العربية', az: 'Azərbaycanca', bg: 'Български', cs: 'Čeština', da: 'Dansk', de: 'Deutsch', el: 'Ελληνικά', en: 'English', es: 'Español', et: 'Eesti', fa: 'فارسی', fi: 'Suomi', fil: 'Filipino', fr: 'Français', he: 'עברית', hi: 'हिन्दी', hr: 'Hrvatski', hu: 'Magyar', hy: 'Հայերեն', id: 'Bahasa Indonesia', it: 'Italiano', ja: '日本語', ka: 'ქართული', kk: 'Қазақша', km: 'ខ្មែរ', ko: '한국어', lt: 'Lietuvių', lv: 'Latviešu', nb: 'Norsk', nl: 'Nederlands', pl: 'Polski', 'pt-BR': 'Português (Brasil)', 'pt-PT': 'Português (Portugal)', ro: 'Română', ru: 'Русский', sk: 'Slovenčina', sl: 'Slovenščina', sq: 'Shqip', 'sr-Latn': 'Srpski', sv: 'Svenska', th: 'ไทย', tr: 'Türkçe', uk: 'Українська', uz: 'Oʻzbekcha', vi: 'Tiếng Việt', 'zh-Hant': '繁體中文' };
   const DROITE = ['ar', 'fa', 'he'];
   const VERSION = 2; // à augmenter quand les paroles changent
@@ -7,7 +9,7 @@
   const el = (tag, txt) => { const e = document.createElement(tag); if (txt != null) e.textContent = txt; return e; };
   const calme = matchMedia('(prefers-reduced-motion:reduce)');
   const garde = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch { return null; } };
-  const lireJson = async f => { const r = await fetch(`paroles/${f}.json?v=${VERSION}`); if (!r.ok) throw Error(r.status); return r.json(); };
+  const lireJson = async f => { const r = await fetch(`/chantez/paroles/${f}.json?v=${VERSION}`); if (!r.ok) throw Error(r.status); return r.json(); };
 
   let chansons = [], chanson = null, temps = [], boutons = [], ligne = -1, fini = false;
   let lecteur = null, pret = false, voulu = null, libre = 0, attente = 0, api = null, visite = 0;
@@ -16,7 +18,9 @@
   const devine = () => {
     const dispo = chanson.langues, s = garde('chantez-langue');
     if (s === '' || dispo.includes(s)) return s;
-    for (const l of navigator.languages || []) {
+    // La page elle-même est dans une langue : c'est elle qui passe d'abord.
+    const voulues = LANGUE === 'fr' ? navigator.languages || [] : [...(navigator.languages || []).filter(l => l.toLowerCase().startsWith(LANGUE)), LANGUE === 'pt' ? 'pt-PT' : LANGUE];
+    for (const l of voulues) {
       const b = { no: 'nb', tl: 'fil', iw: 'he' }[l.toLowerCase().split('-')[0]] || l.toLowerCase().split('-')[0];
       if (b === (chanson.base || 'fr')) return '';
       const t = dispo.find(c => c.toLowerCase() === l.toLowerCase()) || dispo.find(c => c.toLowerCase().split('-')[0] === b);
@@ -76,8 +80,8 @@
   /* ---- vidéo : YouTube n'est chargé qu'après un toucher ---- */
   const souci = () => {
     clearTimeout(attente); $('lancer').classList.remove('attend'); if (!chanson) return;
-    const a = el('a', 'Écouter la chanson sur YouTube'); a.href = 'https://www.youtube.com/watch?v=' + chanson.id;
-    const s = el('span', 'La vidéo ne se charge pas ici. '); s.append(a); $('souci').replaceChildren(s); $('souci').hidden = false;
+    const a = el('a', T('Écouter la chanson sur YouTube')); a.href = 'https://www.youtube.com/watch?v=' + chanson.id;
+    const s = el('span', T('La vidéo ne se charge pas ici.') + ' '); s.append(a); $('souci').replaceChildren(s); $('souci').hidden = false;
   };
   const chargerApi = () => api ||= new Promise((ok, non) => {
     window.onYouTubeIframeAPIReady = ok;
@@ -95,7 +99,7 @@
     const h = el('div'); $('video').replaceChildren(h);
     const moi = new YT.Player(h, {
       host: 'https://www.youtube-nocookie.com', videoId: chanson.id,
-      playerVars: { autoplay: 1, playsinline: 1, rel: 0, hl: 'fr', start: Math.floor(voulu || 0) },
+      playerVars: { autoplay: 1, playsinline: 1, rel: 0, hl: LANGUE, start: Math.floor(voulu || 0) },
       events: {
         onReady: () => { if (v !== visite) return; clearTimeout(attente); $('souci').hidden = true; pret = true; $('lancer').hidden = true; if (voulu !== null) moi.seekTo(voulu, true); moi.playVideo(); suivre(); },
         onApiChange: () => { if (v === visite) sansDoublon(); },
@@ -116,13 +120,13 @@
   // Du 15 novembre au 6 janvier, les chansons de Noël passent en premier ; le reste de l'année, en dernier.
   const j = new Date(), md = (j.getMonth() + 1) * 100 + j.getDate(), saison = md >= 1115 || md <= 106;
   let ordre = [], enchaine = false;
-  const image = c => `images/${c.cle}.webp`;
+  const image = c => `/chantez/images/${c.cle}.webp`;
   const lister = () => {
-    const noel = ['Chansons de Noël', chansons.filter(c => c.noel)], autres = [saison ? 'Toutes les autres' : 'Ses chansons', chansons.filter(c => !c.noel)];
+    const noel = [T('Chansons de Noël'), chansons.filter(c => c.noel)], autres = [T(saison ? 'Toutes les autres' : 'Ses chansons'), chansons.filter(c => !c.noel)];
     const g = saison ? [noel, autres] : [autres, noel]; ordre = g.flatMap(x => x[1]);
     $('groupes').replaceChildren(...g.flatMap(([titre, l]) => {
       const d = el('div'); d.className = 'grille';
-      d.append(...l.map(c => { const a = el('a'), i = el('img'); a.href = '#' + c.cle; if (c.base) a.lang = c.base; i.src = image(c); i.alt = ''; i.loading = 'lazy'; i.width = i.height = 480; a.append(i, c.titre); return a; }));
+      d.append(...l.map(c => { const a = el('a'), i = el('img'); a.href = '#' + c.cle;  i.src = image(c); i.alt = ''; i.loading = 'lazy'; i.width = i.height = 480; const n = el('span', c.titre); n.lang = c.base || 'fr'; a.append(i, n); const tr = window.TITRES?.[c.cle]; if (tr) a.append(el('small', tr)); return a; }));
       return [el('h2', titre), d];
     }));
   };
@@ -131,13 +135,13 @@
   const aiguiller = async () => {
     const c = chansons.find(x => x.cle === location.hash.slice(1)) || null, direct = enchaine; enchaine = false;
     arreter(); chanson = c; temps = []; boutons = []; ligne = -1; fini = false; $('lignes').replaceChildren();
-    $('liste').hidden = !!c; $('scene').hidden = !c; document.title = (c ? c.titre + ' – ' : '') + 'Chantez avec Serge Belmont'; scrollTo(0, 0);
+    $('liste').hidden = !!c; $('scene').hidden = !c; document.title = (c ? c.titre + ' – ' : '') + T('Chantez avec Serge Belmont'); scrollTo(0, 0);
     if (!c) return;
     const v = visite; $('titre').textContent = c.titre; $('titre').lang = c.base || 'fr'; $('affiche').src = image(c);
-    $('suivante').textContent = 'Chanson suivante : ' + ordre[(ordre.indexOf(c) + 1) % ordre.length].titre;
-    $('langue').replaceChildren(new Option('Aucune', ''), ...c.langues.map(l => [NOMS[l] || l, l]).sort((a, b) => a[0].localeCompare(b[0], 'fr')).map(([n, l]) => new Option(n, l)));
+    $('suivante').textContent = T('Chanson suivante : {titre}', ordre[(ordre.indexOf(c) + 1) % ordre.length]);
+    $('langue').replaceChildren(new Option(T('Aucune'), ''), ...c.langues.map(l => [NOMS[l] || l, l]).sort((a, b) => a[0].localeCompare(b[0], LANGUE)).map(([n, l]) => new Option(n, l)));
     if (direct) demarrer();
-    let d; try { d = await lireJson(`${c.cle}/${c.base || 'fr'}`); } catch { if (v === visite) $('lignes').append(el('li', 'Les paroles ne se chargent pas. Rechargez la page.')); return; }
+    let d; try { d = await lireJson(`${c.cle}/${c.base || 'fr'}`); } catch { if (v === visite) $('lignes').append(el('li', T('Les paroles ne se chargent pas. Rechargez la page.'))); return; }
     if (v !== visite) return;
     $('lignes').lang = c.base || 'fr';
     boutons = d.textes.map((x, i) => {
@@ -147,5 +151,5 @@
     temps = d.temps; const l = devine(); $('langue').value = l; tailler(0); traduire(l);
   };
   addEventListener('hashchange', aiguiller);
-  lireJson('chansons').then(l => { chansons = l; lister(); aiguiller(); setInterval(horloge, 100); }).catch(() => { $('liste').hidden = false; $('groupes').textContent = 'Les chansons ne se chargent pas. Rechargez la page.'; });
+  lireJson('chansons').then(l => { chansons = l; lister(); aiguiller(); setInterval(horloge, 100); }).catch(() => { $('liste').hidden = false; $('groupes').textContent = T('Les chansons ne se chargent pas. Rechargez la page.'); });
 }

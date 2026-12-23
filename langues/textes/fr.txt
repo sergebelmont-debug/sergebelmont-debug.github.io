@@ -1,0 +1,127 @@
+## accueil
+Serge Belmont – Le site officiel
+Le site officiel de Serge Belmont : ses jeux gratuits, ses cartes en musique et ses chansons à chanter avec lui.
+Jouez, chantez avec moi et offrez une carte en musique à ceux que vous aimez.
+Le site officiel
+Bienvenue chez moi. Installez-vous, <br />jouez, chantez, et offrez une carte <br />à ceux que vous aimez.
+Voir les jeux
+Les jeux
+Éclatez les boules, dissipez le brouillard et révélez mes photographies. 12 niveaux, une collection et un classement.
+Jouer
+Un vrai jeu de mots fléchés français : 30 grilles et un défi chaque jour.
+La musique
+Chantez avec Serge
+Les paroles de mes chansons s’allument en grand au fil de la musique, avec la traduction de votre choix.
+Chanter
+Les cartes en musique
+Quelques mots, un décor animé et une de mes chansons : offrez une carte à quelqu’un que vous aimez.
+Créer une carte
+Écouter mes chansons
+Mes chansons et mes liens d’écoute, réunis sur une seule page.
+Écouter
+Bientôt ici : clips et boutique.
+Mentions légales
+Confidentialité
+Langue
+## chantez
+Chantez avec Serge Belmont
+Chantez les chansons de Serge Belmont : les paroles en grand s'allument au fil de la musique, avec la traduction de votre choix.
+Les paroles s'allument en grand au fil de la musique, avec la traduction de votre choix.
+Choisissez une chanson : les paroles s'allument en grand au fil de la musique.
+Le site
+Les chansons
+Chanter avec Serge
+La vidéo est lue par YouTube.
+Chanter encore celle-ci
+Traduction
+La vidéo
+Taille des paroles
+Paroles plus petites
+Paroles plus grandes
+Les paroles
+Revenir à la chanson
+Cette page a besoin de JavaScript pour faire défiler les paroles.
+## chantez.js
+Chantez avec Serge Belmont
+Écouter la chanson sur YouTube
+La vidéo ne se charge pas ici.
+Chansons de Noël
+Toutes les autres
+Ses chansons
+Chanson suivante : {titre}
+Aucune
+Les paroles ne se chargent pas. Rechargez la page.
+Les chansons ne se chargent pas. Rechargez la page.
+## cartes
+Les cartes de Serge Belmont
+Écrivez quelques mots, choisissez une chanson de Serge Belmont et envoyez une carte en musique à quelqu'un que vous aimez.
+Une carte en musique vous attend
+Quelques mots et une chanson de Serge Belmont, rien que pour vous.
+Offrez une chanson à quelqu'un que vous aimez
+Une carte animée, vos mots, une chanson. C'est gratuit et sans inscription.
+Aperçu de votre carte
+La chanson
+Le décor
+Vos mots
+Pour
+Son prénom
+De la part de
+Votre prénom
+Besoin d'une idée ? Touchez un thème, puis modifiez le texte.
+Votre message
+Remettre mon texte
+Préparer ma carte
+Votre message est écrit dans le lien lui-même : nous ne l'enregistrons pas. Toute personne qui a le lien peut le lire.
+Écouter Serge sur YouTube
+Touchez l'enveloppe pour l'ouvrir
+La chanson sera lue par YouTube.
+Votre carte
+Envoyer une carte à mon tour
+S'abonner à Serge Belmont
+Cette carte ne s'ouvre pas
+Le lien est sans doute incomplet. Demandez à la personne de vous le renvoyer en entier.
+Votre carte est prête
+Choisissez comment l'envoyer.
+Messenger, SMS et autres
+E-mail
+Copier le lien
+Voir la carte
+Modifier
+## cartes.js
+Pour dire l'essentiel
+Pour ceux qui s’aiment
+Pour donner de l'espoir
+Le grand chant de Noël
+Pour les soirs d'hiver
+Pour se retrouver et pardonner
+Une berceuse de Noël
+Les roses
+La nuit étoilée
+Paris en fête
+Le village sous la neige
+Le sapin illuminé
+Au coin du feu
+Joyeux Noël
+Que cette nuit de Noël t'apporte la paix, la chaleur et beaucoup d'amour.¶Joyeux Noël !
+Je t’aime
+Je ne te le dis pas assez souvent, alors cette chanson le fait pour moi.¶Je t'aime.
+Bonne année
+Que cette nouvelle année t'apporte la santé, la joie et de beaux moments ensemble.¶Bonne année !
+Tu me manques
+La distance n'y change rien : je pense à toi tous les jours.¶Tu me manques.
+Courage
+Même après les jours difficiles, il reste de belles choses à vivre.¶Je suis là, avec toi.
+Merci
+Merci pour ta présence, tes sourires et tout ce que tu fais sans même t'en rendre compte.
+Pour {nom}
+Pour toi
+Votre message apparaîtra ici.
+Écrivez quelques mots avant de préparer la carte.
+{nom}, une carte en musique 💌
+Une carte en musique 💌
+Une carte en musique
+Copier le lien
+Lien copié
+Copiez ce lien :
+{titre}, chanson de Serge Belmont
+« {titre} », à écouter aussi sur YouTube
