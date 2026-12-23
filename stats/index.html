@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
-    <title>Statistiques – Bubble Nostalgia</title>
+    <title>Statistiques – Serge Belmont</title>
     <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
     <link rel="stylesheet" href="/styles.css" />
     <style>
@@ -291,7 +291,7 @@
   <body>
     <main class="wrap">
       <h1>Statistiques</h1>
-      <p class="sub">Bubble Nostalgia · mesure d’audience anonyme</p>
+      <p class="sub">Jeux et cartes · mesure d’audience anonyme</p>
 
       <form id="login" class="login">
         <label for="pw">Mot de passe du tableau de bord</label>
@@ -306,6 +306,7 @@
           <label><input type="radio" name="view" value="all" checked /> <span>Les deux jeux</span></label>
           <label><input type="radio" name="view" value="bubble" /> <span>Bubble Nostalgia</span></label>
           <label><input type="radio" name="view" value="mf" /> <span>Les Mots Fléchés</span></label>
+          <label><input type="radio" name="view" value="cartes" /> <span>Les cartes</span></label>
         </fieldset>
 
         <div class="bar-top">
@@ -324,6 +325,23 @@
         </div>
 
         <p id="view-note" class="view-note"></p>
+        <div id="dash-cartes" class="hidden">
+          <div id="c-tiles" class="tiles"></div>
+          <div class="card">
+            <h2>Cartes préparées par jour</h2>
+            <p class="hint">Survolez ou touchez une barre pour le détail du jour.</p>
+            <div id="c-days" class="days"></div>
+            <div id="c-axis" class="day-axis"></div>
+          </div>
+          <div class="grid2">
+            <div class="card"><h2>Chansons choisies</h2><div id="c-chansons" class="hbars"></div></div>
+            <div class="card"><h2>Décors choisis</h2><div id="c-decors" class="hbars"></div></div>
+            <div class="card"><h2>D’où viennent les visites</h2><div id="c-sources" class="hbars"></div></div>
+            <div class="card"><h2>Moyens d’envoi</h2><p class="hint">Boutons touchés : l’envoi final se fait dans l’autre application.</p><div id="c-envois" class="hbars"></div></div>
+          </div>
+        </div>
+
+        <div id="dash-jeux">
         <div id="tiles" class="tiles"></div>
 
         <div class="card">
@@ -382,6 +400,7 @@
             <div id="features" class="hbars"></div>
           </div>
         </div>
+        </div>
       </section>
     </main>
     <div id="tip" class="tip hidden" role="tooltip"></div>
@@ -404,6 +423,7 @@
         all: 'Vue d’ensemble : un visiteur qui a joué aux deux jeux n’est compté qu’une fois.',
         bubble: 'Bubble Nostalgia uniquement.',
         mf: 'Les Mots Fléchés uniquement.',
+        cartes: 'Totaux par jour, sans identifiant : une même personne peut compter plusieurs fois.',
       };
       let password = '';
       try { password = sessionStorage.getItem(STORE) || ''; } catch {}
@@ -428,10 +448,10 @@
         let res;
         const v = view();
         try {
-          res = await fetch(`${URL_BASE}/rest/v1/rpc/get_stats`, {
+          res = await fetch(`${URL_BASE}/rest/v1/rpc/${v === 'cartes' ? 'get_cartes_stats' : 'get_stats'}`, {
             method: 'POST',
             headers: { apikey: KEY, 'Content-Type': 'application/json' },
-            body: JSON.stringify({ p_password: password, p_days: Number($('period').value), p_game: v === 'all' ? null : v }),
+            body: JSON.stringify({ p_password: password, p_days: Number($('period').value), ...(v === 'cartes' ? {} : { p_game: v === 'all' ? null : v }) }),
           });
         } catch {
           $('msg').textContent = 'Connexion impossible. Vérifiez votre réseau.';
@@ -439,11 +459,23 @@
         }
         if (!res.ok) {
           const body = await res.json().catch(() => ({}));
+          if (v === 'cartes' && res.status === 404) {
+            $('login').classList.add('hidden');
+            $('dash').classList.remove('hidden');
+            show('dash-jeux', false);
+            show('dash-cartes', false);
+            $('view-note').textContent = 'Le compteur des cartes n’est pas encore installé dans Supabase (script supabase/cartes.sql).';
+            return;
+          }
           $('msg').textContent = body.message === 'mot_de_passe' ? 'Mot de passe incorrect.' : 'Les statistiques n’ont pas pu être chargées.';
           showLogin();
           return;
         }
-        render(await res.json(), v);
+        const data = await res.json();
+        show('dash-jeux', v !== 'cartes');
+        show('dash-cartes', v === 'cartes');
+        if (v === 'cartes') renderCartes(data);
+        else render(data, v);
         try { sessionStorage.setItem(STORE, password); } catch {}
         $('login').classList.add('hidden');
         $('dash').classList.remove('hidden');
@@ -473,6 +505,34 @@
         el.innerHTML = rows.length
           ? `<thead><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>`
           : '<tbody><tr><td class="empty">Pas encore de données.</td></tr></tbody>';
+      }
+
+      const C_CHANSONS = ['Je t’aime', 'L’amour n’a pas d’âge', 'Il est encore temps'];
+      const C_DECORS = ['Les roses', 'La nuit étoilée', 'Paris en fête'];
+      const C_ENVOIS = { whatsapp: 'WhatsApp', partage: 'Messenger, SMS et autres', mail: 'E-mail', copie: 'Lien copié' };
+      function renderCartes(d) {
+        $('view-note').textContent = NOTES.cartes;
+        const t = (k) => Number(d.totaux[k] || 0);
+        $('c-tiles').innerHTML = [
+          [nf.format(t('visite')), 'visites de la page'],
+          [nf.format(t('preparee')), 'cartes préparées'],
+          [nf.format(t('envoi')), 'envois lancés'],
+          [nf.format(t('ouverte')), 'cartes ouvertes'],
+          [nf.format(t('reponse')), 'clics sur « à mon tour »'],
+        ].map(([val, l]) => `<div class="tile"><b>${val}</b><span>${esc(l)}</span></div>`).join('');
+        const max = Math.max(...d.jours.map((x) => Number(x.preparees)), 1);
+        const jour = (s, o) => new Date(s + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', ...o });
+        $('c-days').innerHTML = d.jours.map((x) => {
+          const h = x.preparees ? Math.max(4, (150 * x.preparees) / max) : 0;
+          const info = `${jour(x.jour, { weekday: 'short' })}<br>${x.preparees} préparée(s)<br>${x.ouvertes} ouverte(s)`;
+          return `<span class="day" tabindex="0" style="height:${h}px" data-info="${esc(info)}" aria-label="${esc(info.replace(/<br>/g, ', '))}"></span>`;
+        }).join('');
+        $('c-axis').innerHTML = `<span>${jour(d.jours[0].jour)}</span><span>${jour(d.jours[d.jours.length - 1].jour)}</span>`;
+        const barres = (id, l, nom) => hbars($(id), l.map((x) => ({ key: x.cle, value: Number(x.n) })), nom);
+        barres('c-chansons', d.chansons, (k) => C_CHANSONS[k] || `Chanson ${k}`);
+        barres('c-decors', d.decors, (k) => C_DECORS[k] || `Décor ${k}`);
+        barres('c-sources', d.sources, (k) => SOURCES[k] || k);
+        barres('c-envois', d.envois, (k) => C_ENVOIS[k] || k);
       }
 
       function render(d, v) {
@@ -560,17 +620,19 @@
         tip.style.left = `${Math.min(window.innerWidth - w - 8, Math.max(8, x - w / 2))}px`;
         tip.style.top = `${Math.max(8, y - tip.offsetHeight - 12)}px`;
       };
-      $('days').addEventListener('pointermove', (e) => {
+      for (const zone of [$('days'), $('c-days')]) {
+      zone.addEventListener('pointermove', (e) => {
         const el = e.target.closest('.day');
         if (el) showTip(el, e.clientX, e.clientY);
         else tip.classList.add('hidden');
       });
-      $('days').addEventListener('pointerleave', () => tip.classList.add('hidden'));
-      $('days').addEventListener('focusin', (e) => {
+      zone.addEventListener('pointerleave', () => tip.classList.add('hidden'));
+      zone.addEventListener('focusin', (e) => {
         const r = e.target.getBoundingClientRect();
         showTip(e.target, r.left + r.width / 2, r.top);
       });
-      $('days').addEventListener('focusout', () => tip.classList.add('hidden'));
+      zone.addEventListener('focusout', () => tip.classList.add('hidden'));
+      }
 
       $('login').addEventListener('submit', (e) => {
         e.preventDefault();

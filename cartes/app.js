@@ -89,27 +89,35 @@
     e.preventDefault();
     if (!etat.mot.trim()) { $('erreur').textContent = 'Écrivez quelques mots avant de préparer la carte.'; $('mot').focus(); return; }
     const net = { ...etat, pour: etat.pour.trim(), de: etat.de.trim(), mot: etat.mot.trim() };
+    const avant = lien;
     lien = location.origin + location.pathname + '#c=' + coder(net);
     invite = net.pour ? `${net.pour}, une carte en musique 💌` : 'Une carte en musique 💌';
     $('wa').href = 'https://wa.me/?text=' + encodeURIComponent(invite + '\n' + lien);
     $('mail').href = 'mailto:?subject=' + encodeURIComponent('Une carte en musique') + '&body=' + encodeURIComponent(invite + '\n\n' + lien);
-    $('voir').href = lien; $('copier').textContent = 'Copier le lien';
+    $('voir').href = lien.replace('#', '?apercu#');
+    if (lien !== avant) compter('preparee', net.s, net.d);
+    $('copier').textContent = 'Copier le lien';
     $('partager').hidden = !navigator.share;
     $('essai').hidden = !['localhost', '127.0.0.1'].includes(location.hostname);
     $('envoi').showModal();
   };
-  $('partager').onclick = () => navigator.share({ title: 'Une carte en musique', text: invite, url: lien }).catch(() => { });
+  const envoi = canal => compter('envoi', etat.s, etat.d, canal);
+  $('wa').onclick = () => envoi('whatsapp');
+  $('mail').onclick = () => envoi('mail');
+  $('partager').onclick = () => navigator.share({ title: 'Une carte en musique', text: invite, url: lien }).then(() => envoi('partage')).catch(() => { });
   $('copier').onclick = async () => {
-    try { await navigator.clipboard.writeText(lien); $('copier').textContent = 'Lien copié'; }
+    try { await navigator.clipboard.writeText(lien); $('copier').textContent = 'Lien copié'; envoi('copie'); }
     catch { prompt('Copiez ce lien :', lien); }
   };
   $('fermer').onclick = () => $('envoi').close();
 
   /* ---- réception ---- */
-  let recue = null;
+  let recue = null, vue = false;
+  const apercu = new URLSearchParams(location.search).has('apercu'); // l'expéditeur qui relit sa carte ne compte pas
   $('enveloppe').onclick = () => {
     if ($('enveloppe').classList.contains('part')) return;
     $('enveloppe').classList.add('part');
+    if (!apercu) compter('ouverte', recue.s, recue.d);
     // La vidéo démarre dans le geste du toucher, sinon les téléphones bloquent le son.
     const f = el('iframe'), s = CHANSONS[recue.s];
     f.title = `${s.titre}, chanson de Serge Belmont`; f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture'; f.allowFullscreen = true;
@@ -119,7 +127,7 @@
     setTimeout(() => { if (recue !== carte) return; $('enveloppe').hidden = true; $('ouverte').hidden = false; $('video').replaceChildren(f); $('ouverte').focus({ preventScroll: true }); scrollTo(0, 0); }, attente);
   };
   const versCreation = () => { history.pushState(null, '', location.pathname); aiguiller(); scrollTo(0, 0); };
-  $('repondre').onclick = versCreation; $('recommencer').onclick = versCreation;
+  $('repondre').onclick = () => { if (!apercu) compter('reponse', recue.s, recue.d); versCreation(); }; $('recommencer').onclick = versCreation;
 
   function aiguiller() {
     const m = location.hash.match(/^#c=(.+)$/), c = m && decoder(m[1]);
@@ -131,13 +139,15 @@
       $('env-nom').textContent = c.pour ? `Pour ${c.pour}` : 'Pour toi';
       $('surYT').textContent = `« ${s.titre} », à écouter aussi sur YouTube`; $('surYT').href = 'https://www.youtube.com/watch?v=' + s.id;
       $('enveloppe').hidden = false; $('enveloppe').classList.remove('part'); $('ouverte').hidden = true;
+      if (!apercu) compter('recue', c.s, c.d);
       arretFond = Decors.monter($('fond'), DECORS[c.d][0]);
     } else if (!m) {
       if (!feuille) { feuille = el('div', 'papier'); $('apercu').append(el('div', 'scene'), feuille); }
       cocher(); decorer(); peindre();
+      if (!vue && !apercu) { vue = true; compter('visite', -1, -1, provenance()); }
     }
   }
   $('fond').classList.add('scene');
-  addEventListener('hashchange', aiguiller); addEventListener('popstate', aiguiller);
+  addEventListener('popstate', aiguiller); // couvre aussi les changements de #
   aiguiller();
 }
