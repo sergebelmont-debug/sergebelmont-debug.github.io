@@ -199,63 +199,134 @@ h1 {
 }
 
 .games h2 {
-  margin: 0 0 16px;
-  text-align: center;
-  font-family: var(--round);
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: 0.25em;
-  text-transform: uppercase;
-  color: var(--brown);
-}
-
-.tickets {
-  display: grid;
-  gap: 16px;
-}
-
-.ticket {
   display: flex;
-  min-height: 150px;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin: 0 0 20px;
+  font-family: var(--serif);
+  font-size: clamp(34px, 9vw, 46px);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--wine);
+}
+
+.games h2::before,
+.games h2::after {
+  content: '';
+  width: min(90px, 14vw);
+  height: 1px;
+  background: var(--gold);
+}
+
+.affiches {
+  display: grid;
+  gap: 22px;
+}
+
+/* Une affiche : une grande photo, puis le titre et un vrai bouton */
+.affiche {
+  display: flex;
+  flex-direction: column;
   text-decoration: none;
   color: var(--ink);
   background: var(--card);
-  border-radius: 16px;
-  box-shadow: 0 8px 20px rgba(80, 40, 10, 0.15);
+  border-radius: 14px;
+  box-shadow: 0 10px 26px rgba(80, 40, 10, 0.18);
   overflow: hidden;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  scroll-margin-top: 20px;
+  transition: box-shadow 0.25s ease;
 }
 
-.ticket:hover,
-.ticket:focus-visible {
-  transform: translateY(-3px);
-  box-shadow: 0 14px 28px rgba(80, 40, 10, 0.22);
-}
-
-.ticket:focus-visible {
+.affiche:focus-visible {
   outline: 3px solid var(--wine);
-  outline-offset: 3px;
+  outline-offset: 4px;
 }
 
-.ticket-art {
-  width: 108px;
-  flex: none;
-  padding: 10px;
+.scene {
+  position: relative;
+  display: block;
+  aspect-ratio: 8 / 5;
+  overflow: hidden;
+  background: #1c1311;
+  container-type: inline-size;
 }
 
-.art-bubble {
+.scene img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.affiche-texte {
+  flex: 1;
   display: flex;
-  flex-wrap: wrap;
-  align-content: center;
-  justify-content: center;
-  gap: 3px;
-  background: radial-gradient(110% 90% at 50% 0%, #6b4fb8, #2a1650);
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 20px 22px 24px;
+}
+
+.affiche-texte b {
+  font-size: 31px;
+  font-weight: 600;
+  line-height: 1.05;
+  color: var(--wine);
+}
+
+.affiche-texte span {
+  margin: 8px 0 18px;
+  font-size: 19px;
+  line-height: 1.32;
+}
+
+.affiche-texte em {
+  margin-top: auto;
+  padding: 11px 26px;
+  font-family: var(--round);
+  font-style: normal;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--card);
+  background: var(--wine);
+  border-radius: 26px;
+  transition: background 0.2s ease;
+}
+
+@media (hover: hover) {
+  .affiche:hover {
+    box-shadow: 0 18px 38px rgba(80, 40, 10, 0.28);
+  }
+  .affiche:hover .scene img {
+    transform: scale(1.04);
+  }
+  .affiche:hover em {
+    background: #8a2937;
+  }
+}
+
+/* Bubble Nostalgia : la photo se découvre derrière les boules et le brouillard */
+.bulles {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 62%;
+  padding: 4% 0 0 4%;
+  display: grid;
+  grid-template-columns: repeat(3, 13cqw);
+  gap: 0.6cqw;
+  align-content: start;
+  background: linear-gradient(90deg, rgba(244, 236, 226, 0.78), rgba(244, 236, 226, 0));
 }
 
 .ball {
-  width: 26px;
-  height: 26px;
+  width: 13cqw;
+  height: 13cqw;
   border-radius: 50%;
+  box-shadow: 0 0.8cqw 1.6cqw rgba(30, 10, 10, 0.35);
+}
+.ball:nth-child(n + 4):nth-child(-n + 6) {
+  transform: translateX(6.8cqw);
 }
 .ball.red { background: radial-gradient(circle at 35% 30%, #fff 0%, #ff5a7a 30%, #b01540 100%); }
 .ball.blue { background: radial-gradient(circle at 35% 30%, #fff 0%, #4fa3ff 30%, #1a4fb0 100%); }
@@ -263,95 +334,68 @@ h1 {
 .ball.green { background: radial-gradient(circle at 35% 30%, #fff 0%, #3fd17a 30%, #137a3d 100%); }
 .ball.purple { background: radial-gradient(circle at 35% 30%, #fff 0%, #b46bff 30%, #5d1fb0 100%); }
 
-.art-grid {
+/* Les Mots Fléchés : un coin de grille posé sur la photo */
+.grille {
+  position: absolute;
+  right: 4%;
+  bottom: 6%;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-content: center;
-  gap: 2px;
-  background: #f3ead8;
-  padding: 14px 10px;
+  grid-template-columns: repeat(5, 9cqw);
+  gap: 1px;
+  padding: 1px;
+  background: #6d5a45;
+  box-shadow: 0 1.5cqw 4cqw rgba(20, 8, 4, 0.55);
+  transform: rotate(-4deg);
 }
 
-.art-grid i {
+.grille i {
   display: grid;
   place-items: center;
-  height: 26px;
+  height: 9cqw;
   font-family: var(--round);
   font-style: normal;
-  font-weight: 700;
-  font-size: 15px;
-  background: #fff;
-  border: 1px solid #b9a88a;
+  font-weight: 600;
+  font-size: 5.6cqw;
+  line-height: 1;
+  color: #2b1a12;
+  background: #fffdf7;
 }
 
-.art-grid .clue {
+.grille .clue {
   background: #5b3a2a;
-  border-color: #5b3a2a;
 }
 
-.art-grid .hl {
+.grille .hl {
   background: #ffd66b;
 }
 
-/* Carte « La musique » : un disque et une note */
-.music {
-  margin-top: 32px;
-}
-
-.art-card {
-  display: grid;
-  place-items: center;
-  background: #8f1238;
-}
-.art-card img {
-  width: 58px;
-  height: auto;
-  border: 5px solid #fffaf0;
-  transform: rotate(4deg);
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
-}
-.art-music {
-  display: grid;
-  place-items: center;
-  background: radial-gradient(circle, #5b1a22 0 18%, #1c1718 19% 60%, #2a2224 61% 64%, #1c1718 65%);
-}
-
-.art-music i {
-  font-style: normal;
-  font-size: 44px;
-  line-height: 1;
-  color: #f3d59a;
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
-}
-
-.ticket-body {
-  flex: 1;
-  padding: 16px 16px 16px 18px;
-  border-left: 2px dashed var(--line);
+/* Chantez avec Serge : trois lignes, celle du milieu est allumée */
+.couplet {
+  position: absolute;
+  inset: 0 50% 0 5%;
   display: flex;
   flex-direction: column;
+  justify-content: center;
+  gap: 3.4cqw;
 }
 
-.ticket-body b {
-  font-family: var(--round);
-  font-size: 20px;
-  font-weight: 700;
-  color: var(--wine);
-}
-
-.ticket-body span {
-  margin: 4px 0 10px;
-  font-size: 17px;
-  line-height: 1.3;
-}
-
-.ticket-body em {
-  margin-top: auto;
-  font-family: var(--round);
+.couplet i {
   font-style: normal;
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--orange);
+  font-weight: 600;
+  font-size: 5cqw;
+  line-height: 1.08;
+  color: rgba(255, 246, 232, 0.55);
+}
+
+.couplet i:nth-child(2) {
+  font-size: 6.4cqw;
+  color: #ffd27a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .affiche:hover .scene img {
+    transform: none;
+  }
 }
 
 /* ───────── Pied de page ───────── */
@@ -436,23 +480,36 @@ h1 {
     margin-top: 72px;
   }
 
-  .tickets {
+  .affiches {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
+    gap: 26px;
   }
 
-  /* Une seule carte : centrée, de la largeur d'une carte de jeu */
-  .music .tickets {
-    grid-template-columns: minmax(0, calc((100% - 24px) / 2));
-    justify-content: center;
+  .affiche-texte {
+    padding: 24px 26px 28px;
   }
 
-  .ticket {
-    min-height: 180px;
+  .affiches:not(.trois) b {
+    font-size: 36px;
   }
+}
 
-  .ticket-art {
-    width: 140px;
+/* Trois affiches : deux puis une large sur tablette, trois de front sur ordinateur */
+@media (min-width: 760px) and (max-width: 979px) {
+  .trois .affiche:last-child {
+    grid-column: 1 / -1;
+  }
+  .trois .affiche:last-child .scene {
+    aspect-ratio: 5 / 2;
+  }
+  .trois .affiche:last-child img {
+    object-position: 50% 0;
+  }
+}
+
+@media (min-width: 980px) {
+  .trois {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 

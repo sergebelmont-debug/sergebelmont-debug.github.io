@@ -21,7 +21,7 @@
     <link rel="icon" type="image/png" sizes="64x64" href="/icons/favicon-64.png" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <link rel="preload" href="/fonts/great-vibes-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/styles.css?v=4" />
   </head>
   <body>
     <main class="page">
@@ -46,69 +46,64 @@
 
       <section id="jeux" class="games" aria-labelledby="jeux-titre">
         <h2 id="jeux-titre">Les jeux</h2>
-        <div class="tickets">
-          <a class="ticket" href="/bubble-nostalgia/">
-            <span class="ticket-art art-bubble" aria-hidden="true">
-              <i class="ball red"></i><i class="ball blue"></i><i class="ball yellow"></i>
-              <i class="ball green"></i><i class="ball purple"></i><i class="ball blue"></i>
+        <div class="affiches">
+          <a class="affiche" href="/bubble-nostalgia/">
+            <span class="scene" aria-hidden="true">
+              <img src="/images/accueil/bulles.webp" alt="" width="960" height="600" />
+              <span class="bulles"><i class="ball red"></i><i class="ball blue"></i><i class="ball yellow"></i><i class="ball red"></i><i class="ball green"></i><i class="ball purple"></i><i class="ball blue"></i><i class="ball yellow"></i><i class="ball green"></i></span>
             </span>
-            <span class="ticket-body">
+            <span class="affiche-texte">
               <b>Bubble Nostalgia</b>
               <span>Éclatez les boules, dissipez le brouillard et révélez mes photographies. 12 niveaux, une collection et un classement.</span>
-              <em>Jouer →</em>
+              <em>Jouer</em>
             </span>
           </a>
-
-          <a class="ticket" href="/mots-fleches/">
-            <span class="ticket-art art-grid" aria-hidden="true">
-              <i class="clue"></i><i>M</i><i>O</i>
-              <i></i><i class="hl"></i><i>T</i>
-              <i class="clue"></i><i>S</i><i></i>
+          <a class="affiche" href="/mots-fleches/">
+            <span class="scene" aria-hidden="true">
+              <img src="/images/accueil/mots.webp" alt="" width="960" height="600" />
+              <span class="grille"><i class="clue"></i><i></i><i></i><i></i><i>A</i><i class="hl">A</i><i class="hl">M</i><i class="hl">O</i><i class="hl">U</i><i class="hl">R</i><i></i><i class="clue"></i><i></i><i></i><i>T</i></span>
             </span>
-            <span class="ticket-body">
+            <span class="affiche-texte">
               <b>Les Mots Fléchés</b>
               <span>Un vrai jeu de mots fléchés français : 30 grilles et un défi chaque jour.</span>
-              <em>Jouer →</em>
+              <em>Jouer</em>
             </span>
           </a>
         </div>
       </section>
 
-      <section id="cartes" class="games music" aria-labelledby="cartes-titre">
-        <h2 id="cartes-titre">Les cartes</h2>
-        <div class="tickets">
-          <a class="ticket" href="/cartes/">
-            <span class="ticket-art art-card" aria-hidden="true">
-              <img src="/cartes/images/timbre.jpg" alt="" width="320" height="400" />
-            </span>
-            <span class="ticket-body">
-              <b>Les cartes en musique</b>
-              <span>Quelques mots, un décor animé et une de mes chansons : offrez une carte à quelqu’un que vous aimez.</span>
-              <em>Créer une carte →</em>
-            </span>
-          </a>
-        </div>
-      </section>
-
-      <section id="musique" class="games music" aria-labelledby="musique-titre">
+      <section id="musique" class="games" aria-labelledby="musique-titre">
         <h2 id="musique-titre">La musique</h2>
-        <div class="tickets">
-          <a class="ticket" href="/chantez/">
-            <span class="ticket-art art-card" aria-hidden="true">
-              <img src="/chantez/images/bal.webp" alt="" width="480" height="480" />
+        <div class="affiches trois">
+          <a class="affiche" href="/chantez/">
+            <span class="scene" aria-hidden="true">
+              <img src="/images/accueil/chantez.webp" alt="" width="960" height="600" />
+              <span class="couplet"><i>Je t’ai cherchée<br />dans la nuit</i><i>Dans les silences<br />de ma vie</i><i>Je t’ai cherchée<br />sans savoir</i></span>
             </span>
-            <span class="ticket-body">
+            <span class="affiche-texte">
               <b>Chantez avec Serge</b>
               <span>Les paroles de mes chansons s’allument en grand au fil de la musique, avec la traduction de votre choix.</span>
-              <em>Chanter →</em>
+              <em>Chanter</em>
             </span>
           </a>
-          <a class="ticket" href="https://www.submithub.com/link/serge-belmont" target="_blank" rel="noopener">
-            <span class="ticket-art art-music" aria-hidden="true"><i>♪</i></span>
-            <span class="ticket-body">
+          <a class="affiche" id="cartes" href="/cartes/">
+            <span class="scene" aria-hidden="true">
+              <img src="/images/accueil/cartes.webp" alt="" width="960" height="600" />
+            </span>
+            <span class="affiche-texte">
+              <b>Les cartes en musique</b>
+              <span>Quelques mots, un décor animé et une de mes chansons : offrez une carte à quelqu’un que vous aimez.</span>
+              <em>Créer une carte</em>
+            </span>
+          </a>
+          <a class="affiche" href="https://www.submithub.com/link/serge-belmont" target="_blank" rel="noopener">
+            <span class="scene" aria-hidden="true">
+              <img src="/images/accueil/ecouter.webp" alt="" width="960" height="600" />
+            </span>
+            <span class="affiche-texte">
               <b>Écouter mes chansons</b>
               <span>Mes chansons et mes liens d’écoute, réunis sur une seule page.</span>
-              <em>Écouter →</em>
+              <em>Écouter</em>
             </span>
           </a>
         </div>
